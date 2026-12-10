@@ -6,13 +6,7 @@ import { LATEST_TREE } from "./latestTree";
  * Lists whatever the tree reports a recipe for, so a dropped recipe shows as a missing entry.
  * The anoint art is the marker, not the oils: some plain notables carry a recipe too.
  */
-const tree = readFileSync(
-  new URL(
-    `../src-tauri/resources/pob-engine/pob/src/TreeData/${LATEST_TREE}/tree.lua`,
-    import.meta.url,
-  ),
-  "utf8",
-);
+const tree = readFileSync(`vendor/pob/src/TreeData/${LATEST_TREE}/tree.lua`, "utf8");
 
 describe("anoint notables in the tree data", () => {
   const nodes = [...tree.matchAll(/\[(\d+)\]=\{([\s\S]*?)\n\t\t\}/g)]
