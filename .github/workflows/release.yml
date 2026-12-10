@@ -21,7 +21,7 @@ jobs:
           runtime: node@26
           cache: true
       - run: pnpm install --frozen-lockfile
-      # Some tests read the vendored tree at module load, with no skip guard.
+      # Some tests read the vendored tree at module load.
       - name: cache the vendored PoB
         uses: actions/cache@v4
         with:
@@ -41,8 +41,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-latest
-            bundle: src-tauri/target/release/bundle/dmg/*.dmg
+          # Github Actions has issues with macOS.
+          # - os: macos-latest
+          #   bundle: src-tauri/target/release/bundle/dmg/*.dmg
           - os: windows-latest
             bundle: |
               src-tauri/target/release/bundle/nsis/*.exe
@@ -70,6 +71,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends \
             libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev \
             libssl-dev patchelf libfuse2t64
+
       - run: pnpm install --frozen-lockfile
 
       # A clean checkout has no vendor/, no public/tree/, and no staged engine.
