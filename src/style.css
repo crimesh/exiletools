@@ -1,0 +1,2557 @@
+/* Self-hosted, SIL OFL, one variable file per family. Plex digits are tabular. */
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: swap;
+  src:
+    url("/fonts/IBMPlexSans-Variable.woff2") format("woff2-variations"),
+    url("/fonts/IBMPlexSans-Variable.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src:
+    url("/fonts/JetBrainsMono-Variable.woff2") format("woff2-variations"),
+    url("/fonts/JetBrainsMono-Variable.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #09090b;
+  --panel: #111114;
+  --panel-2: #17171c;
+  --line: #26262e;
+  --line-2: #35353f;
+  --text: #fafafa;
+  --muted: #a1a1aa;
+  --dim: #71717a;
+  --accent: #0d8bf2;
+  --accent-2: #6eb9f7;
+  --accent-soft: #0d8bf220;
+  --up: #34d399;
+  --down: #f87171;
+  --warn: #fbbf24;
+  --violet: #a78bfa;
+
+  --t-xs: 11px;
+  --t-sm: 12.5px;
+  --t-md: 14px;
+  --t-lg: 17px;
+  --t-xl: 22px;
+  --t-2xl: 28px;
+
+  --h-control: 32px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --radius: 6px;
+  --radius-lg: 10px;
+
+  font-family: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  /* Tabular, so a growing price does not shift the row. */
+  font-feature-settings: "tnum" 1;
+  font-size: var(--t-md);
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+h1 {
+  font-size: var(--t-xl);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: var(--t-lg);
+  font-weight: 600;
+}
+h3 {
+  font-size: var(--t-md);
+  font-weight: 600;
+}
+strong {
+  font-weight: 600;
+}
+img {
+  max-width: 100%;
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: 216px minmax(0, 1fr);
+  height: 100vh;
+  overflow: hidden;
+}
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-4) var(--space-3);
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+}
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 0;
+  padding: var(--space-1) var(--space-3) var(--space-5);
+  font-size: var(--t-lg);
+  font-weight: 600;
+  color: var(--text);
+}
+.brand span {
+  color: var(--accent-2);
+}
+.rail-item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-3);
+  height: 36px;
+  padding: 0 var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--t-md);
+  text-align: left;
+  cursor: pointer;
+}
+.rail-item:hover {
+  background: var(--panel-2);
+  color: var(--text);
+}
+/* The rail reorders by drag: grab cursor, and a line where it lands. */
+.rail-item[draggable] {
+  cursor: grab;
+}
+.rail-item.taking {
+  opacity: 0.4;
+  cursor: grabbing;
+}
+.rail-item.drop {
+  border-color: var(--accent);
+  border-style: dashed;
+}
+.rail-item.on {
+  background: var(--accent-soft);
+  border-color: #0d8bf240;
+  color: var(--text);
+}
+.rail-item .glyph {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  color: var(--dim);
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.rail-item:hover .glyph {
+  color: var(--muted);
+}
+.rail-item.on .glyph {
+  color: var(--accent-2);
+}
+.rail-foot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.league {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: 0 var(--space-3) var(--space-4);
+}
+
+.main {
+  overflow-y: auto;
+  padding: var(--space-5) var(--space-6) var(--space-6);
+}
+/* Both stop being scannable past ~1240px. */
+.main > * {
+  max-width: 1240px;
+}
+.main-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+/* The hint is optional, so the `?` sits at the far edge without it. */
+.main-head .keys-hint {
+  margin-left: auto;
+  padding: 0;
+  height: auto;
+  color: var(--dim);
+  font-size: var(--t-sm);
+}
+
+.shortcut-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #00000099;
+}
+.shortcut-sheet {
+  width: min(460px, 90vw);
+  box-shadow: 0 24px 64px #00000080;
+}
+.shortcut-sheet td {
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--line);
+}
+.shortcut-sheet tr:last-child td {
+  border-bottom: none;
+}
+.shortcut-keys {
+  width: 13rem;
+}
+.shortcut-keys kbd {
+  font-family: "JetBrains Mono", monospace;
+  font-size: var(--t-xs);
+  color: var(--accent-2);
+  background: var(--panel-2);
+  border: 1px solid var(--line-2);
+  border-radius: 4px;
+  padding: 1px var(--space-2);
+  white-space: nowrap;
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: var(--h-control);
+  padding: 0 var(--space-4);
+  font: inherit;
+  font-size: var(--t-sm);
+  font-weight: 500;
+  color: var(--text);
+  background: var(--panel-2);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background 120ms,
+    border-color 120ms;
+}
+button:hover:not(:disabled) {
+  background: #202027;
+  border-color: var(--accent-2);
+  color: var(--text);
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #06121f;
+  font-weight: 600;
+}
+button.primary:hover:not(:disabled) {
+  background: var(--accent-2);
+  border-color: var(--accent-2);
+  color: #06121f;
+}
+button.danger {
+  color: var(--down);
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  font-size: var(--t-md);
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  padding: 0 var(--space-3);
+  height: var(--h-control);
+  min-width: 0;
+}
+select {
+  padding-right: var(--space-2);
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--dim);
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent-2);
+}
+textarea {
+  height: auto;
+  padding: var(--space-2) var(--space-3);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: var(--t-sm);
+  line-height: 1.55;
+  resize: vertical;
+}
+
+textarea.code-input {
+  width: 100%;
+  min-height: 96px;
+}
+.row {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  flex-wrap: wrap;
+}
+.after {
+  margin-top: var(--space-2);
+}
+.after.field {
+  margin-top: var(--space-3);
+}
+.after.section {
+  margin-top: var(--space-4);
+}
+.card > textarea + .after {
+  margin-top: var(--space-2);
+}
+.empty {
+  color: var(--muted);
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.grow {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.label {
+  font-size: var(--t-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+  font-weight: 500;
+}
+.muted {
+  color: var(--muted);
+}
+.dim {
+  color: var(--dim);
+}
+.sub {
+  font-size: var(--t-sm);
+  color: var(--muted);
+}
+.error {
+  color: var(--down);
+  font-size: var(--t-sm);
+}
+.footnote {
+  font-size: var(--t-sm);
+  color: var(--dim);
+  line-height: 1.6;
+}
+.hint {
+  color: var(--muted);
+  font-size: var(--t-sm);
+}
+/* The one sentence GGG asks for, quieter than a card but not hidden. */
+.notice {
+  font-size: var(--t-xs);
+  text-align: center;
+  opacity: 0.75;
+}
+.up {
+  color: var(--up);
+}
+.down {
+  color: var(--down);
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid #0d8bf240;
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  box-shadow: 0 10px 24px -18px #000;
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+.card-head h2 {
+  font-size: var(--t-lg);
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-3);
+}
+.flip-cards {
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+.pills {
+  display: flex;
+  gap: var(--space-1);
+  flex-wrap: wrap;
+}
+.pill {
+  height: 28px;
+  padding: 0 var(--space-3);
+  border-radius: 999px;
+  font-size: var(--t-sm);
+  color: var(--muted);
+  background: transparent;
+  border-color: var(--line-2);
+}
+.pill.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #06121f;
+  font-weight: 600;
+}
+
+.tabs {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.tab {
+  height: 30px;
+  padding: 0 var(--space-4);
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: var(--muted);
+  font-size: var(--t-sm);
+}
+.tab:hover:not(:disabled) {
+  background: var(--panel-2);
+  border: none;
+  color: var(--text);
+}
+.tab.active {
+  background: var(--accent-soft);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px #0d8bf240;
+}
+
+.linklike {
+  height: auto;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent-2);
+  font-size: inherit;
+  font-weight: inherit;
+  cursor: pointer;
+}
+.linklike:hover:not(:disabled) {
+  background: none;
+  color: var(--text);
+  text-decoration: underline;
+}
+.linklike.danger {
+  color: var(--down);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  text-align: left;
+  padding: 10px var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+th {
+  font-size: var(--t-xs);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dim);
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+}
+tbody tr:hover {
+  background: #ffffff08;
+}
+td.num,
+th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+td.accent {
+  color: var(--accent-2);
+  font-weight: 500;
+}
+td.truncate,
+.truncate {
+  max-width: 34ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.card.table-card {
+  padding-bottom: 0;
+  overflow-x: auto;
+}
+.card.table-card table {
+  margin-bottom: 0;
+}
+.card.table-card td:last-child,
+.card.table-card th:last-child {
+  padding-bottom: var(--space-3);
+}
+/* Next page of the same search: a quiet bar, not an action worth the accent. */
+.load-more {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) 0 var(--space-3);
+}
+.load-more button {
+  width: 100%;
+  font-size: var(--t-xs);
+  color: var(--dim);
+  background: none;
+  border-color: var(--line);
+}
+.load-more button:hover:not(:disabled) {
+  color: var(--text);
+  border-color: var(--accent-2);
+  background: #ffffff08;
+}
+
+/* Cost sort, compare all, spread: own row under the head, left aligned like the overlay. */
+.listing-controls {
+  margin-bottom: var(--space-3);
+}
+/* Rarity tint and icon tell rows apart, twelve copies of a unique have one name. */
+tr.listing {
+  cursor: pointer;
+}
+tr.listing td:first-child {
+  border-left: 2px solid transparent;
+}
+tr.listing.rarity-unique td:first-child {
+  border-left-color: var(--warn);
+}
+tr.listing.rarity-rare td:first-child {
+  border-left-color: #f2d97b;
+}
+tr.listing.rarity-magic td:first-child {
+  border-left-color: var(--accent-2);
+}
+tr.listing.rarity-unique td:nth-child(2) {
+  color: var(--warn);
+}
+tr.listing.rarity-rare td:nth-child(2) {
+  color: #f2d97b;
+}
+tr.listing.rarity-magic td:nth-child(2) {
+  color: var(--accent-2);
+}
+/* Economy icons are 34px, a listing's shares a row with its name. */
+tr.listing .icon {
+  width: 20px;
+  height: 20px;
+}
+tr.listing .row {
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+/* State a name cannot show. */
+.chip {
+  flex: none;
+  padding: 1px var(--space-2);
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  font-size: var(--t-xs);
+  color: var(--muted);
+  line-height: 1.5;
+}
+.chip.warn {
+  border-color: #fbbf2455;
+  color: var(--warn);
+}
+.chip.rarity-unique {
+  border-color: #fbbf2455;
+  color: var(--warn);
+}
+.chip.rarity-rare {
+  border-color: #f2d97b55;
+  color: #f2d97b;
+}
+.chip.rarity-magic {
+  border-color: #6eb9f755;
+  color: var(--accent-2);
+}
+
+/* A compared row keeps its numbers here, so ten rows do not become ten detail panels. */
+tr.listing td.num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+tr.listing td.num .dim {
+  font-size: var(--t-xs);
+}
+/* The compare button is one word: it needs no column's worth of space. */
+th.vs-build {
+  width: 1%;
+}
+/* th.vs-build hugs its content (1%), so this width is what holds the column for "vs build",
+   "clear" and "comparing…". */
+tr.listing .listing-compare {
+  display: inline-block;
+  min-width: 10ch;
+  white-space: nowrap;
+  text-align: right;
+}
+
+/* The row opened up, not a card inside the table. */
+tr.listing-detail > td {
+  padding: 0 var(--space-4) var(--space-4);
+  border-bottom: 1px solid var(--line);
+}
+/* Not `.detail`, the economy screen owns that name. */
+.item-detail {
+  /* Matches the rarity border on the row above. */
+  margin-left: calc(var(--space-4) + 2px);
+  padding: var(--space-3) 0 0;
+}
+.item-detail-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.item-detail-title {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.item-detail-title strong {
+  font-weight: 600;
+  font-size: var(--t-md);
+}
+.item-detail-title .dim {
+  font-size: var(--t-sm);
+}
+.item-detail > p.dim {
+  margin-top: var(--space-3);
+  font-size: var(--t-sm);
+}
+.item-detail img.icon.big,
+.item-detail span.icon.big {
+  width: 30px;
+  height: 30px;
+}
+.item-detail span.icon.big {
+  font-size: var(--t-sm);
+}
+
+/* Optional, an item with neither renders nothing. */
+ul.props {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--t-sm);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.socket-group {
+  margin-top: var(--space-3);
+}
+.socket-group .label {
+  display: block;
+  margin-bottom: var(--space-1);
+}
+ul.sockets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--t-sm);
+  color: var(--text);
+}
+ul.sockets li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+ul.sockets .icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Implicits are fixed, explicits are what a reroll replaces. */
+.mod-group {
+  margin-top: var(--space-3);
+}
+/* Buyers read explicits first. */
+.mod-group .label {
+  display: block;
+  margin-bottom: var(--space-1);
+}
+.mod-group.explicit .label {
+  color: var(--accent-2);
+}
+ul.mods {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: var(--t-sm);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+ul.mods li {
+  padding-left: var(--space-3);
+  border-left: 2px solid var(--line-2);
+  line-height: 1.5;
+}
+.mod-group.implicit ul.mods li {
+  color: var(--dim);
+  border-left-color: var(--line);
+}
+
+/* They describe the listing, so they are read last. */
+.item-detail-foot {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-top: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--line);
+}
+.item-detail-foot .detail-price {
+  margin-left: auto;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--accent-2);
+  font-variant-numeric: tabular-nums;
+}
+
+table.diff {
+  margin-top: var(--space-2);
+  font-size: var(--t-sm);
+}
+table.diff th,
+table.diff td {
+  padding: var(--space-2) var(--space-2);
+}
+table.diff td.dim {
+  color: var(--muted);
+}
+
+.converter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.converter .row {
+  gap: var(--space-2);
+}
+.converter .amount {
+  width: 104px;
+  font-variant-numeric: tabular-nums;
+}
+.converter input[list] {
+  width: 192px;
+}
+.converter-result {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+.converter-result .big {
+  font-size: var(--t-2xl);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.arrow {
+  color: var(--dim);
+  font-size: var(--t-lg);
+}
+
+.movers {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  flex-wrap: wrap;
+  padding: var(--space-2) var(--space-3);
+  background: var(--accent-soft);
+  border: 1px solid #0d8bf240;
+  border-radius: var(--radius);
+  font-size: var(--t-sm);
+}
+.movers-label {
+  font-size: var(--t-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  font-weight: 500;
+}
+
+.toolbar {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  flex-wrap: wrap;
+}
+.toolbar input {
+  margin-left: auto;
+  min-width: 200px;
+}
+
+.pricelist {
+  list-style: none;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--panel);
+}
+.pricelist li {
+  border-bottom: 1px solid var(--line);
+}
+.pricelist li:last-child {
+  border-bottom: none;
+}
+.pricerow {
+  display: flex;
+  align-items: center;
+}
+.pricerow.on {
+  background: var(--accent-soft);
+}
+.pricerow-main {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex: 1;
+  min-width: 0;
+  height: auto;
+  padding: 9px var(--space-2) 9px var(--space-3);
+  background: none;
+  border: none;
+  border-radius: 0;
+  text-align: left;
+  cursor: pointer;
+}
+.pricerow-main:hover:not(:disabled) {
+  background: #ffffff08;
+  border: none;
+}
+.pricerow .named {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.pricerow .named strong {
+  display: block;
+  font-size: var(--t-md);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pricerow .meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--t-sm);
+  color: var(--dim);
+}
+.pricerow .value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  min-width: 88px;
+}
+.pricerow .value .big {
+  display: block;
+  font-size: var(--t-md);
+  font-weight: 600;
+}
+.pricerow .value .tick {
+  font-size: var(--t-xs);
+  color: var(--dim);
+}
+.icon {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+.icon.fallback {
+  display: grid;
+  place-items: center;
+  background: var(--panel-2);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: var(--t-md);
+}
+.star {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--line-2);
+  font-size: var(--t-lg);
+}
+.star.on {
+  color: var(--warn);
+}
+.spark {
+  flex: 0 0 auto;
+  width: 84px;
+  height: 28px;
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+}
+.detail.open {
+  grid-template-columns: minmax(0, 1fr) 300px;
+}
+.detail aside.card {
+  position: sticky;
+  top: 0;
+}
+.chart-wrap {
+  margin-top: var(--space-3);
+}
+.chart-readout {
+  font-size: var(--t-sm);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: var(--space-1);
+}
+.chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.chart .gridline {
+  stroke: #ffffff12;
+  stroke-width: 1;
+}
+.chart .line {
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.chart .area {
+  stroke: none;
+  opacity: 0.12;
+}
+.chart .crosshair {
+  stroke: var(--line-2);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+.chart .axis {
+  fill: var(--dim);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-2);
+  align-content: start;
+}
+.stat-box {
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.stat-box .label {
+  display: block;
+}
+.stat-box b {
+  display: block;
+  font-size: var(--t-lg);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+.stat-box .hint {
+  display: block;
+}
+
+.notice {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  font-size: var(--t-sm);
+  border: 1px solid;
+}
+.notice.warn {
+  border-color: #4a3d12;
+  background: #1e1a09;
+  color: #fcd77f;
+}
+.notice.info {
+  border-color: #1d3450;
+  background: #0d1622;
+  color: #9fc3e6;
+}
+
+.card.flip {
+  padding: var(--space-4);
+}
+.flip-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+}
+.flip-head strong {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--t-md);
+  font-weight: 600;
+  line-height: 1.25;
+  /* Two lines, so long names keep cards even. */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.flip-profit {
+  text-align: right;
+}
+.flip-profit {
+  flex: 0 0 auto;
+}
+.flip-profit .big {
+  display: block;
+  font-size: var(--t-lg);
+  font-weight: 600;
+  color: var(--up);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.flip-profit .sub {
+  font-size: var(--t-sm);
+  color: var(--muted);
+}
+.trade {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin: var(--space-3) 0;
+  padding: var(--space-3);
+  background: var(--bg);
+  border-radius: var(--radius);
+}
+.trade .leg {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.trade .leg .sub {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.trade .leg:last-child {
+  align-items: flex-end;
+}
+.trade .amount {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--t-lg);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.trade .amount img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+.flip-foot {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+.flip-foot .metric {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.flip-foot .metric b {
+  font-size: var(--t-md);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.risk {
+  margin-left: auto;
+  padding: 2px var(--space-2);
+  border-radius: 999px;
+  border: 1px solid;
+  font-size: var(--t-xs);
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+.risk.deep {
+  color: var(--up);
+  border-color: #2c5238;
+  background: #102417;
+}
+.risk.medium {
+  color: var(--warn);
+  border-color: #4a3d12;
+  background: #221c0b;
+}
+.risk.thin {
+  color: var(--down);
+  border-color: #4a2622;
+  background: #1f0f0e;
+}
+
+.danger-block {
+  border-left: 3px solid var(--warn);
+  padding: var(--space-3) var(--space-4);
+  background: var(--panel);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.danger-block ul {
+  margin: var(--space-1) 0 0;
+  padding-left: var(--space-5);
+}
+.danger-block li {
+  margin: 2px 0;
+}
+.danger-block.danger-safe {
+  border-color: var(--up);
+}
+.danger-block.danger-caution {
+  border-color: var(--warn);
+}
+.danger-block.danger-dangerous {
+  border-color: #fb923c;
+}
+.danger-block.danger-deadly {
+  border-color: var(--down);
+}
+/* A danger cell colours the text, the row border is already the rarity. */
+.danger-safe {
+  color: var(--up);
+}
+.danger-caution {
+  color: var(--warn);
+}
+.danger-dangerous {
+  color: #fb923c;
+}
+.danger-deadly {
+  color: var(--down);
+}
+
+.history {
+  list-style: none;
+  padding: 0;
+}
+.history li {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+.history li:last-child {
+  border-bottom: none;
+}
+.history li .linklike {
+  flex: 0 0 auto;
+}
+.history-open {
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  height: auto;
+  padding: var(--space-1) 0;
+  border: none;
+  background: none;
+  text-align: left;
+  min-width: 0;
+}
+.history-open:hover:not(:disabled) {
+  background: none;
+}
+/* Inline after the caption, small: a trend beside a number, not a chart of its own. */
+.history-trend {
+  display: inline-block;
+  margin-left: var(--space-2);
+  vertical-align: middle;
+}
+.history-trend .spark {
+  width: 56px;
+  height: 18px;
+}
+.history-open:hover .history-label {
+  color: var(--accent-2);
+}
+.history-label {
+  max-width: 100%;
+  font-size: var(--t-md);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.history input {
+  flex: 1;
+}
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+.check {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  font-size: var(--t-md);
+}
+
+.planner-shell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.planner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.planner textarea.code-input {
+  min-height: 96px;
+}
+.builds {
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.build-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: var(--h-control);
+  padding: 0 var(--space-1) 0 var(--space-3);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  font-size: var(--t-sm);
+}
+.build-chip.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+/* Unboxed, so the chip stays a chip. */
+.build-chip button {
+  height: auto;
+  padding: 0 var(--space-1);
+  border: none;
+  background: none;
+  font-size: var(--t-sm);
+}
+.build-chip button:hover:not(:disabled) {
+  background: none;
+  color: var(--accent-2);
+}
+/* Renaming: the global input rule would draw a second box, so drop box, padding, big type. */
+.build-chip input {
+  flex: 0 1 auto;
+  min-width: 6ch;
+  height: auto;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  font-size: var(--t-sm);
+}
+
+.stat-sheets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-3);
+}
+.stat-group {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3) var(--space-4);
+}
+.stat-group h3 {
+  font-size: var(--t-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-2);
+  font-weight: 600;
+  margin-bottom: var(--space-2);
+}
+.stat-row-wrap + .stat-row-wrap {
+  margin-top: 1px;
+}
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 4px 0;
+  font-size: var(--t-md);
+  cursor: pointer;
+  border-radius: 4px;
+}
+.stat-row:hover {
+  color: var(--accent-2);
+}
+.stat-row dt {
+  color: var(--muted);
+}
+.stat-row dd {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+.breakdown-line {
+  display: block;
+}
+.breakdown {
+  border-left: 2px solid #0d8bf240;
+  margin: 2px 0 var(--space-2) 4px;
+  padding: var(--space-1) 0 var(--space-1) var(--space-3);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: var(--t-xs);
+  color: var(--muted);
+  white-space: pre-wrap;
+}
+
+.gear-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-2);
+}
+.gear-slot {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  font-size: var(--t-md);
+}
+.gear-slot.picked {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.gear-name {
+  flex: 0 0 84px;
+  justify-content: flex-start;
+  height: auto;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--dim);
+  font-size: var(--t-sm);
+  text-align: left;
+}
+.gear-name:hover:not(:disabled) {
+  background: none;
+  color: var(--accent-2);
+}
+.gear-item {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-width: 0;
+  flex: 1;
+  justify-content: flex-end;
+}
+.gear-item-name {
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  border: none;
+  background: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--t-md);
+}
+.gear-item-name:hover:not(:disabled) {
+  background: none;
+}
+
+.skills-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.skill-groups {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.skill-group {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3) var(--space-4);
+  background: var(--panel);
+}
+.skill-group.main {
+  border-color: #0d8bf266;
+}
+.skill-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  margin-bottom: var(--space-3);
+}
+.skill-group-name {
+  flex: 1 1 160px;
+  height: var(--h-control);
+  background: transparent;
+  border-color: transparent;
+  font-size: var(--t-md);
+  font-weight: 500;
+}
+.skill-group-name:hover,
+.skill-group-name:focus {
+  border-color: var(--line-2);
+  background: var(--bg);
+}
+.gem-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.gem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  padding: 2px var(--space-2) 2px var(--space-3);
+  font-size: var(--t-md);
+  background: var(--bg);
+}
+.gem.support {
+  border-style: dashed;
+  color: var(--muted);
+}
+.gem-name {
+  max-width: 22ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gem-level {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: var(--t-xs);
+  color: var(--dim);
+}
+.gem-level input {
+  width: 46px;
+  height: 24px;
+  padding: 0 var(--space-1);
+  background: var(--panel-2);
+}
+
+.config-section {
+  margin-bottom: var(--space-4);
+}
+.config-section h3 {
+  font-size: var(--t-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-2);
+  font-weight: 600;
+  margin-bottom: var(--space-1);
+}
+.config-row {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 0;
+  font-size: var(--t-md);
+  border-bottom: 1px solid #ffffff08;
+}
+.config-row:last-child {
+  border-bottom: none;
+}
+.config-label {
+  color: var(--muted);
+}
+.config-row.conditional .config-label {
+  opacity: 0.5;
+}
+.config-row input[type="number"],
+.config-row input[type="text"],
+.config-row select {
+  flex: 0 0 200px;
+}
+.config-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+
+.tree-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.tree-toolbar {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  flex-wrap: wrap;
+}
+.tree-toolbar label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--t-sm);
+  color: var(--muted);
+}
+.tree-toolbar select {
+  min-width: 150px;
+}
+.tree-toolbar input {
+  width: 180px;
+}
+.tree-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: var(--space-3);
+  align-items: start;
+}
+.tree-canvas-wrap {
+  position: relative;
+  height: calc(100vh - 300px);
+  min-height: 480px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #0c0a08;
+}
+.tree-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+.tree-canvas:active {
+  cursor: grabbing;
+}
+/* Over the canvas, so a hover never reflows the column. */
+.tree-hud {
+  position: absolute;
+  left: var(--space-3);
+  top: var(--space-3);
+  right: var(--space-3);
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  flex-wrap: wrap;
+  pointer-events: none;
+}
+.tree-tip {
+  max-width: 460px;
+  padding: var(--space-2) var(--space-3);
+  background: #09090be8;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  font-size: var(--t-sm);
+  line-height: 1.45;
+}
+.tree-tip strong {
+  display: block;
+  margin-bottom: 2px;
+  font-size: var(--t-md);
+}
+.tree-tip .sub {
+  color: var(--accent-2);
+}
+.tree-controls {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  display: flex;
+  gap: var(--space-1);
+}
+.tree-controls button {
+  width: 34px;
+  padding: 0;
+  font-size: var(--t-lg);
+  background: #09090be8;
+}
+.tree-stats {
+  overflow-y: auto;
+  max-height: calc(100vh - 300px);
+}
+.tree-stats .stat-sheets {
+  grid-template-columns: 1fr;
+}
+
+/* Transparent borderless window, so the card is the window, inset so the radius cuts into it.
+   Height follows content (ResizeObserver in Overlay.tsx), `auto` past the screen only. */
+body.is-overlay {
+  background: transparent;
+  overflow: auto;
+  scrollbar-width: none;
+}
+body.is-overlay::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+.is-overlay .overlay {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3);
+  /* The only painted surface, the window is transparent (`overlay.rs`). --overlay-alpha comes
+     from the setting. */
+  background: rgb(17 17 20 / var(--overlay-alpha, 0.8));
+  border: 1px solid #0d8bf260;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 18px 40px -20px #000;
+  box-sizing: border-box;
+}
+.overlay-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: grab;
+}
+.overlay-title {
+  flex: 1 1 auto;
+  /* Wider than the shared 34ch: league and close box are pinned right, so a long name fits. */
+  max-width: 52ch;
+  font-size: var(--t-md);
+  font-weight: 600;
+}
+.overlay-head-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+.overlay-x {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: none;
+  border: none;
+  color: var(--dim);
+  font-size: var(--t-lg);
+  line-height: 1;
+  cursor: pointer;
+}
+.overlay-x:hover {
+  color: var(--text);
+  background: none;
+}
+.overlay-trade {
+  margin-left: auto;
+  font-size: var(--t-xs);
+}
+.overlay-search {
+  width: 100%;
+  height: 22px;
+  font-size: var(--t-xs);
+}
+.overlay-summary {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.overlay-price {
+  font-size: var(--t-xl);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-2);
+}
+/* Median, then the 10th–90th band: a number, not a third button. */
+.spread {
+  font-size: var(--t-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  padding-left: var(--space-2);
+  border-left: 1px solid var(--line);
+}
+.spread .warn {
+  color: var(--warn);
+}
+.spread strong {
+  color: var(--text);
+}
+
+/* A currency has a rate, a chart and maybe a flip: the exchange answers it, not the listings. */
+.currency-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.currency-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+/* How many, then an arrow: the same size as the price beside it, not a caption under it. */
+.currency-head .count {
+  font-size: var(--t-xl);
+  font-variant-numeric: tabular-nums;
+}
+.currency-flips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.currency-flips li {
+  padding: var(--space-1) var(--space-2);
+  background: var(--bg);
+  border-radius: var(--radius);
+  font-size: var(--t-sm);
+  font-variant-numeric: tabular-nums;
+}
+.currency-flips .flip-top {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+/* A currency pair can name two long items: without this it runs past the panel edge. */
+.currency-flips .flip-top > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.currency-flips .flip-sub {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--t-xs);
+}
+.currency-flips .label {
+  color: var(--dim);
+  font-size: var(--t-xs);
+  text-transform: uppercase;
+}
+.currency-flips .risk {
+  margin-left: auto;
+}
+
+/* Price rows without a table. No max-height: an opened listing is taller than the list. */
+.overlay-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.overlay-listing {
+  border-top: 1px solid var(--line);
+  border-left: 2px solid transparent;
+}
+.overlay-listing.rarity-unique {
+  border-left-color: var(--warn);
+}
+.overlay-listing.rarity-rare {
+  border-left-color: #f2d97b;
+}
+.overlay-listing.rarity-magic {
+  border-left-color: var(--accent-2);
+}
+/* Where the arrow keys are. A shade on the row, the rarity bar stays the rarity. */
+.overlay-listing.selected {
+  background: #ffffff0d;
+}
+.overlay-listing.selected .overlay-row-main .overlay-price-cell {
+  color: var(--text);
+}
+/* The row opens the item, the trailing button does not. */
+.overlay-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-right: var(--space-2);
+}
+.overlay-row-main {
+  display: flex;
+  gap: var(--space-2);
+  /* Centred, not baseline: a converted figure on line two would align the other columns to it. */
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: auto;
+  padding: var(--space-2) var(--space-1) var(--space-2) var(--space-3);
+  background: none;
+  border: none;
+  border-radius: 0;
+  text-align: left;
+  font-size: var(--t-sm);
+}
+.overlay-row:hover .overlay-row-main {
+  background: #ffffff08;
+  border: none;
+}
+.overlay-row-main .hint {
+  margin-left: auto;
+}
+.overlay-compare {
+  flex: 0 0 auto;
+  min-width: 6ch;
+  white-space: nowrap;
+  text-align: right;
+  font-size: var(--t-xs);
+}
+/* A fixed placeholder, not the seller: a hug is stable and leaves ilvl its width. */
+.overlay-seller {
+  flex: 0 0 auto;
+  font-size: var(--t-xs);
+}
+/* The name takes the slack, so the ilvl below it keeps one left edge across the rows. */
+.overlay-item {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.overlay-ilvl {
+  flex: 0 0 auto;
+  min-width: 3ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.overlay-price-cell {
+  flex: 0 0 92px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+.overlay-price-cell.accent {
+  color: var(--accent-2);
+}
+.overlay-detail {
+  padding: 0 var(--space-3) var(--space-3);
+  background: #ffffff05;
+}
+.overlay-detail .item-detail {
+  margin-left: 0;
+}
+.overlay-detail .item-detail-title strong {
+  font-size: var(--t-sm);
+}
+.overlay-detail ul.props {
+  gap: var(--space-1) var(--space-3);
+}
+
+.overlay-detail .diff-block {
+  margin-top: var(--space-3);
+}
+.overlay-detail table.diff {
+  font-size: var(--t-xs);
+}
+
+.overlay-mods {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--line);
+}
+/* The header is the fold. */
+.overlay-mods-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  width: 100%;
+  height: auto;
+  padding: var(--space-1) 0;
+  background: none;
+  border: none;
+  border-radius: 0;
+  text-align: left;
+  cursor: pointer;
+}
+/* The fold is the feedback. */
+.overlay-mods-head:focus-visible {
+  outline: none;
+}
+.overlay-mods-head:hover {
+  background: none;
+}
+.overlay-mods-head:hover .label {
+  color: var(--text);
+}
+.overlay-mods-head .hint {
+  margin-left: auto;
+}
+.overlay-mods-head .hint.warn {
+  color: var(--warn);
+}
+.overlay-fold {
+  flex: 0 0 auto;
+  color: var(--dim);
+  font-size: var(--t-xs);
+}
+.overlay-mods ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.overlay-mods li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--t-sm);
+  cursor: pointer;
+  padding: 1px 0;
+}
+.overlay-mods li.none {
+  cursor: default;
+}
+.overlay-mods li.off .overlay-mod-text {
+  color: var(--dim);
+  text-decoration: line-through;
+}
+/* Dim, not struck through, which would read as switched off. */
+.overlay-mods li.none .overlay-mod-text {
+  color: var(--dim);
+}
+.overlay-mods input[type="checkbox"] {
+  flex: 0 0 auto;
+  /* Sized by hand: the global input rule (32px, 12px padding) drifts it. 2px centres the 14px box
+     on a 12.5px/1.5 label. */
+  width: 14px;
+  height: 14px;
+  margin: 2px 0 0;
+  padding: 0;
+  accent-color: var(--accent);
+}
+.overlay-mod {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.overlay-mod-line {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  width: 100%;
+  min-width: 0;
+}
+.overlay-mod-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: none;
+}
+/* The stat the line filters on when not plain `explicit`. A link: the row's hover is the switch. */
+.overlay-tag {
+  flex: 0 0 auto;
+  height: auto;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--dim);
+  font-size: var(--t-xs);
+  line-height: 1.6;
+  text-transform: none;
+  letter-spacing: 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.overlay-tag:hover:not(:disabled) {
+  color: var(--accent-2);
+  background: none;
+}
+/* Gold for the two worth paying for. */
+.overlay-tier {
+  flex: 0 0 auto;
+  padding: 0 4px;
+  border-radius: 2px;
+  font-size: var(--t-xs);
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.overlay-tier.t1 {
+  background: var(--warn);
+  color: #111;
+}
+.overlay-tier.t2 {
+  color: var(--warn);
+  box-shadow: inset 0 0 0 1px var(--warn);
+}
+.overlay-tag:disabled {
+  cursor: default;
+}
+/* Bordered even when idle, an edge that appears on hover reads as a label. */
+.overlay-bounds {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 0 0 auto;
+  cursor: default;
+}
+.overlay-roll {
+  width: 46px;
+  height: 21px;
+  padding: 0 var(--space-1);
+  font-size: var(--t-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  background: #ffffff08;
+  border: 1px solid var(--line-2);
+  border-radius: 3px;
+}
+/* No stepper arrows, they eat the few pixels the box has. */
+.overlay-roll::-webkit-inner-spin-button,
+.overlay-roll::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+.overlay-roll:hover {
+  border-color: var(--muted);
+}
+.overlay-roll:focus {
+  border-color: var(--accent-2);
+  background: var(--bg);
+}
+.overlay-roll::placeholder {
+  color: var(--dim);
+}
+/* Track is the tier's span, knob the minimum searched, ends are the span. */
+.overlay-range {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: 2px 0 4px;
+}
+.overlay-range input[type="range"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 4px;
+  margin: 0;
+  appearance: none;
+  background: var(--line-2);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.overlay-range input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 10px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--text);
+  border: none;
+}
+.overlay-range input[type="range"]:hover::-webkit-slider-thumb {
+  background: var(--accent-2);
+}
+.overlay-range-end {
+  flex: 0 0 auto;
+  font-size: var(--t-xs);
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+.overlay-foot {
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-2);
+}
+
+/* One strip, one band per zone: width is the time spent, a line in it each death. */
+.bands {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+  padding-top: var(--space-4);
+}
+.band {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.band-bar {
+  position: relative;
+  height: 34px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #0d8bf255, #0d8bf218);
+  border: 1px solid #0d8bf240;
+}
+/* A death is a mark on the band, not a second chart. */
+.band-death {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  transform: translateX(-1px);
+  background: var(--down);
+}
+.band-name {
+  font-size: var(--t-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.band .hint {
+  font-size: var(--t-xs);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.waystone-mods {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.waystone-mods li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.waystone-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.waystone-reason {
+  flex: 0 1 auto;
+  font-size: var(--t-sm);
+}
+.waystone-mods select {
+  flex: none;
+  height: 26px;
+  font-size: var(--t-sm);
+}
+
+/* Next to the listing count, it answers "can i run this again". */
+.budget-row {
+  display: flex;
+  gap: var(--space-3);
+  font-size: var(--t-sm);
+  color: var(--muted);
+}
+.budget {
+  font-variant-numeric: tabular-nums;
+}
+.budget.short {
+  color: var(--warn);
+}
+
+.hotkey-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.hotkey-record {
+  align-self: flex-start;
+  min-width: 10rem;
+  font-variant-numeric: tabular-nums;
+}
+.hotkey-record.on {
+  border-color: var(--accent);
+  color: var(--accent-2);
+}
+
+.nearby {
+  gap: var(--space-3);
+}
+.each {
+  display: block;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.overlay-price-cell .each {
+  display: inline;
+}
+/* The converted figure sits under the price on both screens: it is too long to trail behind it. */
+.converted {
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+
+.overlay-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.overlay-controls .linklike {
+  font-size: var(--t-xs);
+}
+/* Which build the diffs are against. Wraps rather than pushing the spread off the row. */
+.build-label {
+  margin-left: auto;
+  font-size: var(--t-xs);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Right aligned, never wrapped: "+1,204,567 dps" is one line, six figures keep ilvl steady. */
+.overlay-delta {
+  flex: 0 0 auto;
+  min-width: 13ch;
+  white-space: nowrap;
+  text-align: right;
+  font-size: var(--t-xs);
+  font-variant-numeric: tabular-nums;
+}
+.overlay-danger {
+  font-size: var(--t-xs);
+}
+.overlay-danger.danger-safe {
+  color: var(--up);
+}
+.overlay-danger.danger-caution {
+  color: var(--warn);
+}
+.overlay-danger.danger-dangerous {
+  color: #fb923c;
+}
+.overlay-danger.danger-deadly {
+  color: var(--down);
+}
+
+/* A crash in the overlay has nowhere else to show up. */
+.crash {
+  margin: var(--space-3);
+  padding: var(--space-3);
+  background: var(--panel);
+  border: 1px solid var(--down);
+  border-radius: var(--radius-lg);
+}
+.crash p {
+  margin: var(--space-2) 0;
+  color: var(--muted);
+  font-family: "JetBrains Mono", monospace;
+  font-size: var(--t-xs);
+  word-break: break-word;
+}
+
+/* A label over its control, so a row of them lines up on the inputs. */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.field input,
+.field select {
+  min-width: 180px;
+}
+.mod-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sound-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.sound-list li .linklike:first-of-type {
+  margin-left: auto;
+}
+/* Same track as the overlay's range, sized to sit inside a row. */
+.sound-list .overlay-range-end {
+  width: 4ch;
+  text-align: right;
+}
+.sound-list .alert-volume {
+  flex: 0 0 120px;
+  height: 4px;
+  margin: 0;
+  appearance: none;
+  background: var(--line-2);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.sound-list .alert-volume::-webkit-slider-thumb {
+  appearance: none;
+  width: 10px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--text);
+  border: none;
+}
+.sound-list .alert-volume:hover::-webkit-slider-thumb {
+  background: var(--accent-2);
+}
+.mod-list button.mod-hit {
+  width: 100%;
+  height: auto;
+  padding: var(--space-2);
+  justify-content: flex-start;
+  gap: var(--space-3);
+  background: none;
+  border: 1px solid transparent;
+  text-align: left;
+  white-space: normal;
+}
+.mod-list button.mod-hit:hover:not(:disabled) {
+  background: var(--panel-2);
+  border-color: var(--line-2);
+}
+.mod-list .mod-hit .grow {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+/* One line per mod: a long type says its first tag and keeps the rest in the hover. */
+.mod-list .mod-hit .chip.type,
+.pick-row .chip.type {
+  max-width: 22ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mod-list .mod-hit > .dim:last-child {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+/* The mod's type: what a catalyst enhances, and what the trade site filters on. */
+.chip.type {
+  border-color: #a78bfa44;
+  color: var(--violet);
+  white-space: nowrap;
+}
+/* The picked row's type is a hover target: it keeps the chip's shape and gains a pointer. */
+button.chip.type {
+  cursor: help;
+}
+button.chip.type:hover {
+  border-color: #a78bfa88;
+  color: #c4b5fd;
+  background: #a78bfa14;
+}
+.mod-list button.mod-hit:disabled {
+  opacity: 0.45;
+}
+/* The tier select is the only wide thing on a picked mod's line. */
+.picks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.pick-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.pick-row .chip {
+  flex: 0 0 auto;
+}
+.pick-row .pick-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.pick-row select {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 14ch;
+}
+.pick-row.off {
+  opacity: 0.45;
+}
+.pick-row.off .chip {
+  border-style: dashed;
+}
+/* A parked mod keeps its place: the tier select stays live, a toggle not a delete. */
+.toggle {
+  flex: 0 0 auto;
+  width: 3.2em;
+  padding: 2px 0;
+  font-size: var(--t-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--dim);
+}
+.toggle[aria-pressed="true"] {
+  color: var(--accent-2);
+  border-color: #0d8bf240;
+}
+/* The answer, which is what the screen is for: bigger than a stat box. */
+.odds {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+/* The odds table: their shape, our colours. The total line is the answer, so it gets weight. */
+table.craft-table {
+  font-size: var(--t-sm);
+}
+table.craft-table th {
+  font-size: var(--t-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--dim);
+  font-weight: 500;
+}
+table.craft-table td {
+  padding: var(--space-2) var(--space-3);
+}
+table.craft-table tr.total td {
+  border-top: 1px solid var(--line-2);
+  border-bottom: none;
+  font-weight: 600;
+}
+table.craft-table tr.total td:first-child {
+  color: var(--accent-2);
+}
+/* "chance after [100] orbs: 73.9%": orb count typed free-hand, so the input sizes to its text. */
+.after-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 0;
+  color: var(--dim);
+  font-size: var(--t-md);
+}
+.after-line .count {
+  width: auto;
+  min-width: 2ch;
+  height: auto;
+  padding: 0 2px 1px;
+  border: none;
+  border-bottom: 1px dashed var(--line-2);
+  border-radius: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--t-md);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.after-line .count:focus {
+  border-bottom-color: var(--accent);
+  outline: none;
+}
+.after-line b {
+  color: var(--text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.after-line.source {
+  margin-top: var(--space-2);
+}
+.odds b {
+  display: block;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.odds > div:first-child b {
+  color: var(--accent-2);
+}
+.odds .hint {
+  display: block;
+  margin-top: var(--space-1);
+}
+.pick-row .linklike {
+  flex: 0 0 auto;
+}

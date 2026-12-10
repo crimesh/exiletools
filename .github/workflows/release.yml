@@ -1,0 +1,109 @@
+# Builds the installers and attaches them to a draft release on any `v*` tag:
+#   git tag v0.5.5 && git push --tags
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # A tag that fails the gates is not worth two runner minutes.
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/setup@v1
+        with:
+          runtime: node@26
+          cache: true
+      - run: pnpm install --frozen-lockfile
+      # Some tests read the vendored tree at module load, with no skip guard.
+      - name: cache the vendored PoB
+        uses: actions/cache@v4
+        with:
+          path: vendor/pob
+          key: pob-${{ hashFiles('scripts/pob.sh') }}
+      - run: pnpm pob
+      # A tag that disagrees with the manifest ships an installer named after the old version.
+      - name: the tag matches the manifest
+        if: github.ref_type == 'tag'
+        run: node -e 'const t=process.env.GITHUB_REF_NAME.slice(1);for(const f of ["package.json","src-tauri/tauri.conf.json"]){const g=require("./"+f).version;if(g!==t)throw new Error(`${f} says ${g}, tag says ${t}`)}'
+      - run: pnpm check
+      - run: pnpm test
+
+  build:
+    needs: check
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            bundle: src-tauri/target/release/bundle/**/*.dmg
+          - os: windows-latest
+            bundle: src-tauri/target/release/bundle/**/*.{exe,msi}
+          - os: ubuntu-latest
+            bundle: src-tauri/target/release/bundle/**/*.{deb,AppImage}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/setup@v1
+        with:
+          runtime: node@26
+          cache: true
+
+      # `scripts/tree.sh` runs `scripts/tree.py` through `uv run --script`.
+      - uses: astral-sh/setup-uv@v10
+
+      # Tauri's package list.
+      - name: linux packages
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev \
+            libssl-dev patchelf libfuse2t64
+      - run: pnpm install --frozen-lockfile
+
+      # A clean checkout has no vendor/, no public/tree/, and no staged engine.
+      # Keyed on the script, so bumping the pinned commit re-fetches.
+      - name: cache the vendored PoB
+        uses: actions/cache@v4
+        with:
+          path: vendor/pob
+          key: pob-${{ hashFiles('scripts/pob.sh') }}
+      - run: pnpm pob
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - run: pnpm build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ runner.os }}
+          path: ${{ matrix.bundle }}
+          if-no-files-found: error
+
+  release:
+    needs: build
+    # A manual run still builds, so a break is found before the tag exists.
+    if: github.ref_type == 'tag'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      # Draft (not published).
+      - uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          files: artifacts/*
+          generate_release_notes: true

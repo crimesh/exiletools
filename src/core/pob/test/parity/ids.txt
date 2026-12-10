@@ -1,0 +1,20 @@
+# Builds the parity suite replays, one per line. Nothing here is committed: run
+# `node scripts/parity.js` to fetch them into builds/, and the suite skips an empty corpus.
+#
+# A line is a pobb.in id, a poe.ninja POB link, or a poe.ninja POB id with `poe.ninja` after it.
+# poe.ninja is where these come from: it hands out builds of characters that are actually
+# levelled on a ladder, which pobb.in does not.
+#
+# What each one is here for is the mechanic it exercises, below.
+
+# Witch minion: minion DPS only reaches us through FullDPS, and nothing else covers it.
+https://poe.ninja/poe2/pob/2c992
+
+# Ranger, bow: MainHandAccuracy / OffHandAccuracy are the last two keys PoB does not give us.
+https://poe.ninja/poe2/pob/2c993
+
+# Ranger, poison with a second weapon set: DoT keys, ailments, and per-set items.
+https://poe.ninja/poe2/pob/2c994
+
+# Monk with runic ward: the block/armour/resist maths 0.24.0 rewrote.
+https://poe.ninja/poe2/pob/2c995

@@ -1,0 +1,626 @@
+{
+"Metadata/Items/Currency/Abyss/AbyssPinnacleKey": {
+"name": "Kulemak's Invitation",
+"id": "kulemaks-invitation",
+"group": "Fragments",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvS3VsZW1ha3NJbnZpdGF0aW9uIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c7e6e86681/KulemaksInvitation.png"
+},
+"Metadata/Items/Currency/AbyssalBenchTicketArmour": {
+"name": "Preserved Rib",
+"id": "preserved-rib",
+"group": "Abyss",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvUHJlc2VydmVkUmlicyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/3676729ba0/PreservedRibs.png"
+},
+"Metadata/Items/Currency/AbyssalBenchTicketArmourHigh": {
+"name": "Ancient Rib",
+"id": "ancient-rib",
+"group": "Abyss",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvQW5jaWVudFJpYnMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/0c779c5d3f/AncientRibs.png"
+},
+"Metadata/Items/Currency/AbyssalBenchTicketJewel": {
+"name": "Preserved Cranium",
+"id": "preserved-cranium",
+"group": "Abyss",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvUHJlc2VydmVkQ3Jhbml1bSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/791fdae503/PreservedCranium.png"
+},
+"Metadata/Items/Currency/AbyssalBenchTicketJewellery": {
+"name": "Preserved Collarbone",
+"id": "preserved-collarbone",
+"group": "Abyss",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvUHJlc2VydmVkQ2FsdmljbGUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/6f63f7462d/PreservedCalvicle.png"
+},
+"Metadata/Items/Currency/AbyssalBenchTicketJewelleryHigh": {
+"name": "Ancient Collarbone",
+"id": "ancient-collarbone",
+"group": "Abyss",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvQW5jaWVudENsYXZpY2xlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/86b2c7a29a/AncientClavicle.png"
+},
+"Metadata/Items/Currency/AbyssalBenchTicketWeaponHigh": {
+"name": "Ancient Jawbone",
+"id": "ancient-jawbone",
+"group": "Abyss",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvQW5jaWVudEphd2JvbmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/bff68187a6/AncientJawbone.png"
+},
+"Metadata/Items/Currency/CurrencyAddEquipmentSocket": {
+"name": "Artificer's Orb",
+"id": "artificers",
+"group": "Currency",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRFcXVpcG1lbnRTb2NrZXQiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/5131fd4774/CurrencyAddEquipmentSocket.png"
+},
+"Metadata/Items/Currency/CurrencyAddModToMagic": {
+"name": "Orb of Augmentation",
+"id": "aug",
+"group": "Currency",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb01hZ2ljIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c8ad0ddc84/CurrencyAddModToMagic.png"
+},
+"Metadata/Items/Currency/CurrencyAddModToMagic2": {
+"name": "Greater Orb of Augmentation",
+"id": "greater-orb-of-augmentation",
+"group": "Currency",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb01hZ2ljIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c8ad0ddc84/CurrencyAddModToMagic.png"
+},
+"Metadata/Items/Currency/CurrencyAddModToMagic3": {
+"name": "Perfect Orb of Augmentation",
+"id": "perfect-orb-of-augmentation",
+"group": "Currency",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb01hZ2ljIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c8ad0ddc84/CurrencyAddModToMagic.png"
+},
+"Metadata/Items/Currency/CurrencyAddModToRare": {
+"name": "Exalted Orb",
+"id": "exalted",
+"group": "Currency",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+},
+"Metadata/Items/Currency/CurrencyAddModToRare2": {
+"name": "Greater Exalted Orb",
+"id": "greater-exalted-orb",
+"group": "Currency",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+},
+"Metadata/Items/Currency/CurrencyAddModToRare3": {
+"name": "Perfect Exalted Orb",
+"id": "perfect-exalted-orb",
+"group": "Currency",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png"
+},
+"Metadata/Items/Currency/CurrencyAddSkillGemSocket4": {
+"name": "Greater Jeweller's Orb",
+"id": "greater-jewellers-orb",
+"group": "Currency",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxTb2NrZXROdW1iZXJzMDIiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/7dd6ee75be/CurrencyRerollSocketNumbers02.png"
+},
+"Metadata/Items/Currency/CurrencyAddSkillGemSocket5": {
+"name": "Perfect Jeweller's Orb",
+"id": "perfect-jewellers-orb",
+"group": "Currency",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxTb2NrZXROdW1iZXJzMDMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ac6398e6a0/CurrencyRerollSocketNumbers03.png"
+},
+"Metadata/Items/Currency/CurrencyArcaneFluxChaos": {
+"name": "Void Flux",
+"id": "void-flux",
+"group": "Expedition",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvQXJjYW5lRmx1eCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/05c5ace7f7/ArcaneFlux.png"
+},
+"Metadata/Items/Currency/CurrencyArmourQuality": {
+"name": "Armourer's Scrap",
+"id": "scrap",
+"group": "Currency",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBcm1vdXJRdWFsaXR5Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/d5868f596d/CurrencyArmourQuality.png"
+},
+"Metadata/Items/Currency/CurrencyBreachShard": {
+"name": "Breach Splinter",
+"id": "breach-splinter",
+"group": "Breach",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaHN0b25lU3BsaW50ZXIiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/4abb17ea8e/BreachstoneSplinter.png"
+},
+"Metadata/Items/Currency/CurrencyCorrupt": {
+"name": "Vaal Orb",
+"id": "vaal",
+"group": "Currency",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lWYWFsIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/72bc84396c/CurrencyVaal.png"
+},
+"Metadata/Items/Currency/CurrencyCorruptedEssenceAbyss": {
+"name": "Essence of the Abyss",
+"id": "essence-of-the-abyss",
+"group": "Essences",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9BYnlzc2FsRXNzZW5jZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/3a286394d4/AbyssalEssence.png"
+},
+"Metadata/Items/Currency/CurrencyDuplicate": {
+"name": "Mirror of Kalandra",
+"id": "mirror",
+"group": "Currency",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lEdXBsaWNhdGUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/26bc31680e/CurrencyDuplicate.png"
+},
+"Metadata/Items/Currency/CurrencyFractureRare": {
+"name": "Fracturing Orb",
+"id": "fracturing-orb",
+"group": "Currency",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRnJhY3R1cmluZ09yYiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/8b85ed1dc2/FracturingOrb.png"
+},
+"Metadata/Items/Currency/CurrencyGemQuality": {
+"name": "Gemcutter's Prism",
+"id": "gcp",
+"group": "Currency",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lHZW1RdWFsaXR5Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/f4bace18d7/CurrencyGemQuality.png"
+},
+"Metadata/Items/Currency/CurrencyHinekorasLock": {
+"name": "Hinekora's Lock",
+"id": "hinekoras-lock",
+"group": "Currency",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvSGluZWtvcmFzTG9jayIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab2163ae06/HinekorasLock.png"
+},
+"Metadata/Items/Currency/CurrencyIdentification": {
+"name": "Scroll of Wisdom",
+"id": "wisdom",
+"group": "Currency",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lJZGVudGlmaWNhdGlvbiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/884f7bc58b/CurrencyIdentification.png"
+},
+"Metadata/Items/Currency/CurrencyIncursionDoubleCorrupt": {
+"name": "Architect's Orb",
+"id": "architects-orb",
+"group": "Vaal",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvSW5jdXJzaW9uQ3JhZnRpbmdPcmJzL0luY3Vyc2lvbkdyZWF0ZXJWYWFsT3JiIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/7ba6f79f63/IncursionGreaterVaalOrb.png"
+},
+"Metadata/Items/Currency/CurrencyIncursionExtractAllSocketablesCurrency": {
+"name": "Orb of Extraction",
+"id": "orb-of-extraction",
+"group": "Vaal",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvSW5jdXJzaW9uQ3JhZnRpbmdPcmJzL0luY3Vyc2lvblNvY2tldGFibGVFeHRyYWN0b3JDdXJyZW5jeSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/dae9dfbb5e/IncursionSocketableExtractorCurrency.png"
+},
+"Metadata/Items/Currency/CurrencyIncursionJewelleryQuality": {
+"name": "Vaal Catalysing Infuser",
+"id": "vaal-catalysing-infuser",
+"group": "Vaal",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvSW5jdXJzaW9uQ3JhZnRpbmdPcmJzL1ZhYWxDYXRhbHlzdCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/1c9f7be28c/VaalCatalyst.png"
+},
+"Metadata/Items/Currency/CurrencyJewelQualityAttack": {
+"name": "Refined Reaver Catalyst",
+"id": "refined-reaver-catalyst",
+"group": "Breach",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0pld2VsQ2F0YWx5c3RBdHRhY2siLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/9c13494ea8/JewelCatalystAttack.png"
+},
+"Metadata/Items/Currency/CurrencyJewelQualityCaster": {
+"name": "Refined Sibilant Catalyst",
+"id": "refined-sibilant-catalyst",
+"group": "Breach",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0pld2VsQ2F0YWx5c3RDYXN0ZXIiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/280306d9e0/JewelCatalystCaster.png"
+},
+"Metadata/Items/Currency/CurrencyJewelleryQualityCaster": {
+"name": "Sibilant Catalyst",
+"id": "sibilant-catalyst",
+"group": "Breach",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0Q2FzdGVyIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/51dc6bc317/BreachCatalystCaster.png"
+},
+"Metadata/Items/Currency/CurrencyJewelleryQualityFire": {
+"name": "Xoph's Catalyst",
+"id": "xophs-catalyst",
+"group": "Breach",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0RmlyZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/05b1999374/BreachCatalystFire.png"
+},
+"Metadata/Items/Currency/CurrencyJewelleryQualityLightning": {
+"name": "Esh's Catalyst",
+"id": "eshs-catalyst",
+"group": "Breach",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0TGlnaHRuaW5nIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/299e62fc33/BreachCatalystLightning.png"
+},
+"Metadata/Items/Currency/CurrencyJewelleryQualityMana": {
+"name": "Neural Catalyst",
+"id": "neural-catalyst",
+"group": "Breach",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0TWFuYSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/61d3a7a832/BreachCatalystMana.png"
+},
+"Metadata/Items/Currency/CurrencyMagicQuality": {
+"name": "Arcanist's Etcher",
+"id": "etcher",
+"group": "Currency",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lXZWFwb25NYWdpY1F1YWxpdHkiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/516e8f1131/CurrencyWeaponMagicQuality.png"
+},
+"Metadata/Items/Currency/CurrencyModValues": {
+"name": "Divine Orb",
+"id": "divine",
+"group": "Currency",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png"
+},
+"Metadata/Items/Currency/CurrencyRemoveMod": {
+"name": "Orb of Annulment",
+"id": "annul",
+"group": "Currency",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQW5udWxsT3JiIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/2daba8ccca/AnnullOrb.png"
+},
+"Metadata/Items/Currency/CurrencyRerollRare": {
+"name": "Chaos Orb",
+"id": "chaos",
+"group": "Currency",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
+},
+"Metadata/Items/Currency/CurrencyRerollRare2": {
+"name": "Greater Chaos Orb",
+"id": "greater-chaos-orb",
+"group": "Currency",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
+},
+"Metadata/Items/Currency/CurrencyRerollRare3": {
+"name": "Perfect Chaos Orb",
+"id": "perfect-chaos-orb",
+"group": "Currency",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png"
+},
+"Metadata/Items/Currency/CurrencyRerollRemnant": {
+"name": "Liquid Verisium",
+"id": "liquid-verisium",
+"group": "Verisium",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvTGlxdWlkTWV0YWxWZXJpc2l1bSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/af9a074e38/LiquidMetalVerisium.png"
+},
+"Metadata/Items/Currency/CurrencyUpgradeMagicToRare": {
+"name": "Regal Orb",
+"id": "regal",
+"group": "Currency",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlTWFnaWNUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/e8fb148e80/CurrencyUpgradeMagicToRare.png"
+},
+"Metadata/Items/Currency/CurrencyUpgradeMagicToRare3": {
+"name": "Perfect Regal Orb",
+"id": "perfect-regal-orb",
+"group": "Currency",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlTWFnaWNUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/e8fb148e80/CurrencyUpgradeMagicToRare.png"
+},
+"Metadata/Items/Currency/CurrencyUpgradeToMagic3": {
+"name": "Perfect Orb of Transmutation",
+"id": "perfect-orb-of-transmutation",
+"group": "Currency",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlVG9NYWdpYyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2f8e1ff9f8/CurrencyUpgradeToMagic.png"
+},
+"Metadata/Items/Currency/CurrencyUpgradeToRare": {
+"name": "Orb of Alchemy",
+"id": "alch",
+"group": "Currency",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlVG9SYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/9b80b44821/CurrencyUpgradeToRare.png"
+},
+"Metadata/Items/Currency/CurrencyVerisiumMetal1": {
+"name": "Verisium",
+"id": "verisium",
+"group": "Verisium",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvUmVmaW5lZFZlcmlzaXVtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/35616acb9f/RefinedVerisium.png"
+},
+"Metadata/Items/Currency/CurrencyWeaponQuality": {
+"name": "Blacksmith's Whetstone",
+"id": "whetstone",
+"group": "Currency",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lXZWFwb25RdWFsaXR5Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/18715ea7be/CurrencyWeaponQuality.png"
+},
+"Metadata/Items/Currency/DistilledEmotion10": {
+"name": "Concentrated Liquid Isolation",
+"id": "concentrated-liquid-isolation",
+"group": "Delirium",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvQ29uY2VudHJhdGVkRGlzdGlsbGVkSXNvbGF0aW9uIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/44ca2d19b9/ConcentratedDistilledIsolation.png"
+},
+"Metadata/Items/Currency/DistilledEmotion9": {
+"name": "Concentrated Liquid Suffering",
+"id": "concentrated-liquid-suffering",
+"group": "Delirium",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvQ29uY2VudHJhdGVkRGlzdGlsbGVkU3VmZmVyaW5nIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/10b12c3875/ConcentratedDistilledSuffering.png"
+},
+"Metadata/Items/Currency/EndgameDistilledEmotion2": {
+"name": "Potent Liquid Ferocity",
+"id": "potent-liquid-ferocity",
+"group": "Delirium",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvVW5pcXVlQ29uc3RydWN0c0Vtb3Rpb24iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/c4ddf1e927/UniqueConstructsEmotion.png"
+},
+"Metadata/Items/Currency/EndgameDistilledEmotion3": {
+"name": "Potent Liquid Contempt",
+"id": "potent-liquid-contempt",
+"group": "Delirium",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvVW5pcXVlQmVhc3RFbW90aW9uIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/d126680055/UniqueBeastEmotion.png"
+},
+"Metadata/Items/Currency/Expedition/ExpeditionPinnacleKeyShard": {
+"name": "Shattered Triskelion",
+"id": null,
+"group": "Misc",
+"image": null
+},
+"Metadata/Items/Currency/OmenOnAbyssRerollOptions": {
+"name": "Omen of Abyssal Echoes",
+"id": "omen-of-abyssal-echoes",
+"group": "Ritual",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQWJ5c3NSZXJvbGxPcHRpb25zIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/9690f99016/OmenOnAbyssRerollOptions.png"
+},
+"Metadata/Items/Currency/OmenOnAbyssVeilAllAndCorrupt": {
+"name": "Omen of Putrefaction",
+"id": "omen-of-putrefaction",
+"group": "Ritual",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQWJ5c3NWZWlsQWxsQW5kQ29ycnVwdCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/8c706ec466/OmenOnAbyssVeilAllAndCorrupt.png"
+},
+"Metadata/Items/Currency/OmenOnAnnulRemoveAbyssMod": {
+"name": "Omen of Light",
+"id": "omen-of-light",
+"group": "Ritual",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQW5udWxSZW1vdmVBYnlzc01vZCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/eb39bcb3d7/OmenOnAnnulRemoveAbyssMod.png"
+},
+"Metadata/Items/Currency/OmenOnAnnulRemovePrefixes": {
+"name": "Omen of Sinistral Annulment",
+"id": "omen-of-sinistral-annulment",
+"group": "Ritual",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnMyUHVycGxlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/b9eaf38592/VoodooOmens2Purple.png"
+},
+"Metadata/Items/Currency/OmenOnAnnulRemoveSuffixes": {
+"name": "Omen of Dextral Annulment",
+"id": "omen-of-dextral-annulment",
+"group": "Ritual",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnMzUHVycGxlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/d901658529/VoodooOmens3Purple.png"
+},
+"Metadata/Items/Currency/OmenOnChaosLowestLevelMod": {
+"name": "Omen of Whittling",
+"id": "omen-of-whittling",
+"group": "Ritual",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnMxRGFyayIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2dea0999d5/VoodooOmens1Dark.png"
+},
+"Metadata/Items/Currency/OmenOnChaosMapItemRarity": {
+"name": "Omen of Chaotic Rarity",
+"id": "omen-of-chaotic-rarity",
+"group": "Ritual",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQ2hhb3NNYXBJdGVtUmFyaXR5Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/e7d9f8657d/OmenOnChaosMapItemRarity.png"
+},
+"Metadata/Items/Currency/OmenOnChaosMapMonsterEffectiveness": {
+"name": "Omen of Chaotic Effectiveness",
+"id": "omen-of-chaotic-effectiveness",
+"group": "Ritual",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQ2hhb3NNYXBNb25zdGVyRWZmZWN0aXZlbmVzcyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/1dc9f3dea9/OmenOnChaosMapMonsterEffectiveness.png"
+},
+"Metadata/Items/Currency/OmenOnChaosMapMonsterRarity": {
+"name": "Omen of Chaotic Monsters",
+"id": "omen-of-chaotic-monsters",
+"group": "Ritual",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQ2hhb3NNYXBJdGVtUXVhbnRpdHkiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/dcd21d0252/OmenOnChaosMapItemQuantity.png"
+},
+"Metadata/Items/Currency/OmenOnChaosMapPackSize": {
+"name": "Omen of Chaotic Quantity",
+"id": "omen-of-chaotic-quantity",
+"group": "Ritual",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQ2hhb3NNYXBQYWNrU2l6ZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/9ea6c86009/OmenOnChaosMapPackSize.png"
+},
+"Metadata/Items/Currency/OmenOnChaosPrefix": {
+"name": "Omen of Sinistral Erasure",
+"id": "omen-of-sinistral-erasure",
+"group": "Ritual",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnMyRGFyayIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/0cfa6959be/VoodooOmens2Dark.png"
+},
+"Metadata/Items/Currency/OmenOnChaosSuffix": {
+"name": "Omen of Dextral Erasure",
+"id": "omen-of-dextral-erasure",
+"group": "Ritual",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnMzRGFyayIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/6e2bb52963/VoodooOmens3Dark.png"
+},
+"Metadata/Items/Currency/OmenOnDeathPreventExpLoss": {
+"name": "Omen of Amelioration",
+"id": "omen-of-amelioration",
+"group": "Ritual",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnMzQmx1ZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/b5ee965352/VoodooOmens3Blue.png"
+},
+"Metadata/Items/Currency/OmenOnExaltAddPrefixes": {
+"name": "Omen of Sinistral Exaltation",
+"id": "omen-of-sinistral-exaltation",
+"group": "Ritual",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnMyWWVsbG93Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/6d316b47ee/VoodooOmens2Yellow.png"
+},
+"Metadata/Items/Currency/OmenOnPerfectEssencePrefix": {
+"name": "Omen of Sinistral Crystallisation",
+"id": "omen-of-sinistral-crystallisation",
+"group": "Ritual",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uUGVyZmVjdEVzc2VuY2VQcmVmaXgiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/75263d6201/OmenOnPerfectEssencePrefix.png"
+},
+"Metadata/Items/Currency/OmenSellVendorRandomise": {
+"name": "Omen of Bartering",
+"id": "omen-of-bartering",
+"group": "Ritual",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lblNlbGxWZW5kb3JSYW5kb21pc2UiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/12ef99da8b/OmenSellVendorRandomise.png"
+},
+"Metadata/Items/Currency/Ritual/RitualPinnacleKey": {
+"name": "Head of the King",
+"id": "head-of-the-king",
+"group": "Ritual",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUXVlc3RJdGVtcy9LaW5nb2Z0aGVNaXN0SGVhZCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/254e341ba3/KingoftheMistHead.png"
+},
+"Metadata/Items/Expedition/Expedition2Logbook": {
+"name": "Expedition Logbook",
+"id": "expedition-logbook",
+"group": "Expedition",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvRXhwZWRpdGlvbkxvZ2Jvb2s1Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/841a5e9622/ExpeditionLogbook5.png"
+},
+"Metadata/Items/Expedition/Expedition2LogbookOlroth": {
+"name": "Olroth's Saga",
+"id": "olroths-saga",
+"group": "Expedition",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvU3BlY2lhbEV4cGVkaXRpb25QYWdlMSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/e4b423d772/SpecialExpeditionPage1.png"
+},
+"Metadata/Items/Gem/SupportGemAtzirisCommunion": {
+"name": "Atziri's Communion",
+"id": "atziris-communion",
+"group": "LineageSupportGems",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL0F0emlyaUNvbW11bmlvbiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/10509800d7/AtziriCommunion.png"
+},
+"Metadata/Items/Gem/SupportGemGarukhansResolve": {
+"name": "Garukhan's Resolve",
+"id": "garukhans-resolve",
+"group": "LineageSupportGems",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL0dhcnVraGFuIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/392773e9fd/Garukhan.png"
+},
+"Metadata/Items/Gem/SupportGemKhatalsRejuvenation": {
+"name": "Khatal's Rejuvenation",
+"id": "khatals-rejuvenation",
+"group": "LineageSupportGems",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL0xpbmVhZ2VLaGF0YWwiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/e67d6a908e/LineageKhatal.png"
+},
+"Metadata/Items/Gem/SupportGemRakiatasFlow": {
+"name": "Rakiata's Flow",
+"id": "rakiatas-flow",
+"group": "LineageSupportGems",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL1Jha2lhdGEiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/20a70b7bd3/Rakiata.png"
+},
+"Metadata/Items/Gem/SupportGemRigwaldsFerocity": {
+"name": "Rigwald's Ferocity",
+"id": "rigwalds-ferocity",
+"group": "LineageSupportGems",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL1JpZ3dhbGQiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/a053a2b077/Rigwald.png"
+},
+"Metadata/Items/Gems/ReservationGemUncut12": {
+"name": "Uncut Spirit Gem (Level 12)",
+"id": "uncut-spirit-gem-12",
+"group": "UncutGems",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png"
+},
+"Metadata/Items/Gems/ReservationGemUncut13": {
+"name": "Uncut Spirit Gem (Level 13)",
+"id": "uncut-spirit-gem-13",
+"group": "UncutGems",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png"
+},
+"Metadata/Items/Gems/ReservationGemUncut14": {
+"name": "Uncut Spirit Gem (Level 14)",
+"id": "uncut-spirit-gem-14",
+"group": "UncutGems",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png"
+},
+"Metadata/Items/Gems/ReservationGemUncut19": {
+"name": "Uncut Spirit Gem (Level 19)",
+"id": "uncut-spirit-gem-19",
+"group": "UncutGems",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png"
+},
+"Metadata/Items/Gems/ReservationGemUncut20": {
+"name": "Uncut Spirit Gem (Level 20)",
+"id": "uncut-spirit-gem-20",
+"group": "UncutGems",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png"
+},
+"Metadata/Items/Gems/SkillGemUncut19": {
+"name": "Uncut Skill Gem (Level 19)",
+"id": "uncut-skill-gem-19",
+"group": "UncutGems",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png"
+},
+"Metadata/Items/Gems/SkillGemUncut20": {
+"name": "Uncut Skill Gem (Level 20)",
+"id": "uncut-skill-gem-20",
+"group": "UncutGems",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png"
+},
+"Metadata/Items/Gems/SkillGemUncut3": {
+"name": "Uncut Skill Gem (Level 3)",
+"id": "uncut-skill-gem-3",
+"group": "UncutGems",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png"
+},
+"Metadata/Items/Gems/SkillGemUncut4": {
+"name": "Uncut Skill Gem (Level 4)",
+"id": "uncut-skill-gem-4",
+"group": "UncutGems",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png"
+},
+"Metadata/Items/Gems/SupportGemUncut5": {
+"name": "Uncut Support Gem (Level 5)",
+"id": "uncut-support-gem-5",
+"group": "UncutGems",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFN1cHBvcnRHZW0iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d1ffe1c951/UncutSupportGem.png"
+},
+"Metadata/Items/MapFragments/CurrencyAfflictionFragment": {
+"name": "Simulacrum",
+"id": "simulacrum",
+"group": "Delirium",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvTWFwcy9EZWxpcml1bUZyYWdtZW50Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/9298d81279/DeliriumFragment.png"
+},
+"Metadata/Items/MapFragments/CurrencyWildwoodFragment": {
+"name": "Sacred Bloom",
+"id": "sacred-bloom",
+"group": "Ritual",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvSGFydmVzdC9TYWNyZWRMaWZlZm9yY2UiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/0dcf04819c/SacredLifeforce.png"
+},
+"Metadata/Items/Pinnacle/BurningMonolithKey1": {
+"name": "Ancient Crisis Fragment",
+"id": "ancient-crisis-fragment",
+"group": "Fragments",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUXVlc3RJdGVtcy9QaW5uYWNsZUtleTEiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ef329c74d1/PinnacleKey1.png"
+},
+"Metadata/Items/Pinnacle/BurningMonolithKey2": {
+"name": "Faded Crisis Fragment",
+"id": "faded-crisis-fragment",
+"group": "Fragments",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUXVlc3RJdGVtcy9QaW5uYWNsZUtleTIiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/5709c39ee7/PinnacleKey2.png"
+},
+"Metadata/Items/Pinnacle/RitualPinnacleEffigyPiece": {
+"name": "Call of the Shadows",
+"id": "call-of-the-shadows",
+"group": "Ritual",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUml0dWFsL1JpdHVhbEVmZmlneVBpZWNlcyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/6fb287c8f4/RitualEffigyPieces.png"
+},
+"Metadata/Items/SoulCores/AugmentAnoint": {
+"name": "Raven-Touched Shard",
+"id": "raven-touched-shard",
+"group": "Ritual",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGVsaXJpdW0vRGVsaXJpdW1FbmRnYW1lU29ja2V0YWJsZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/8ad4972b7b/DeliriumEndgameSocketable.png"
+},
+"Metadata/Items/SoulCores/CarvedMajesty": {
+"name": "Carved Majesty",
+"id": "carved-majesty",
+"group": "Expedition",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUml0dWFsL1JpdHVhbE1hamVzdGljQmVhc3RzIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/db3cfd505d/RitualMajesticBeasts.png"
+},
+"Metadata/Items/SoulCores/CarvedTenacity": {
+"name": "Carved Tenacity",
+"id": "carved-tenacity",
+"group": "Expedition",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUml0dWFsL1JpdHVhbFRlbmFjaW91c0JlYXN0cyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/af56b6ff5d/RitualTenaciousBeasts.png"
+},
+"Metadata/Items/SoulCores/RuneEnhanceGreater": {
+"name": "Greater Iron Rune",
+"id": "greater-iron-rune",
+"group": "Runes",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvRW5oYW5jZVJ1bmVUaWVyMiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/5fdc6a72ed/EnhanceRuneTier2.png"
+},
+"Metadata/Items/SoulCores/RuneOfTheAncients22": {
+"name": "Rune of the Blossom",
+"id": "rune-of-the-blossom",
+"group": "Runes",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvRWFybHlNeXRoaWNSdW5lOSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/b36a935747/EarlyMythicRune9.png"
+},
+"Metadata/Items/SoulCores/RuneSpecial5": {
+"name": "Hedgewitch Assandra's Rune of Wisdom",
+"id": "hedgewitch-assandras-rune-of-wisdom",
+"group": "Runes",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTmV3UnVuZTEiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ea21196cfb/NewRune1.png"
+},
+"Metadata/Items/SoulCores/RuneWarpingMarksmanInfluence": {
+"name": "Kolr's Hunt",
+"id": "kolrs-hunt",
+"group": "Runes",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvR2FtZVdhcnBSdW5lRGV4Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/27b68d6b1e/GameWarpRuneDex.png"
+},
+"Metadata/Items/SoulCores/SoulCoreChaos": {
+"name": "Soul Core of Tacati",
+"id": "soul-core-of-tacati",
+"group": "Vaal",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL0dyZWF0ZXJTb3VsQ29yZUNoYW9zIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/cd9c4fb0a7/GreaterSoulCoreChaos.png"
+},
+"Metadata/Items/SoulCores/TalismanFox": {
+"name": "Fox Idol",
+"id": "fox-idol",
+"group": "Ritual",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvVG9ybWVudGVkU3Bpcml0U29ja2V0YWJsZXMvQXptZXJpU29ja2V0YWJsZUZveCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/9d48a79d56/AzmeriSocketableFox.png"
+},
+"Metadata/Items/Ultimatum/TrialmasterKey1": {
+"name": "Cowardly Fate",
+"id": "cowardly-fate",
+"group": "Fragments",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL1RyaWFsbWFzdGVyS2V5MSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/661ab60074/TrialmasterKey1.png"
+},
+"Metadata/Items/Ultimatum/TrialmasterKey2": {
+"name": "Deadly Fate",
+"id": "deadly-fate",
+"group": "Fragments",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL1RyaWFsbWFzdGVyS2V5MiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/cccae44832/TrialmasterKey2.png"
+},
+"Metadata/Items/Ultimatum/TrialmasterKey3": {
+"name": "Victorious Fate",
+"id": "victorious-fate",
+"group": "Fragments",
+"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL1RyaWFsbWFzdGVyS2V5MyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/0270951a73/TrialmasterKey3.png"
+}
+}

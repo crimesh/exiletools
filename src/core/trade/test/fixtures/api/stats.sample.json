@@ -1,0 +1,199 @@
+{
+ "result": [
+  {
+   "id": "pseudo",
+   "label": "Pseudo",
+   "entries": [
+    {
+     "id": "pseudo.pseudo_total_cold_resistance",
+     "text": "+#% total to Cold Resistance",
+     "type": "pseudo"
+    },
+    {
+     "id": "pseudo.pseudo_total_fire_resistance",
+     "text": "+#% total to Fire Resistance",
+     "type": "pseudo"
+    },
+    {
+     "id": "pseudo.pseudo_total_lightning_resistance",
+     "text": "+#% total to Lightning Resistance",
+     "type": "pseudo"
+    },
+    {
+     "id": "pseudo.pseudo_total_elemental_resistance",
+     "text": "+#% total Elemental Resistance",
+     "type": "pseudo"
+    },
+    {
+     "id": "pseudo.pseudo_total_chaos_resistance",
+     "text": "+#% total to Chaos Resistance",
+     "type": "pseudo"
+    },
+    {
+     "id": "pseudo.pseudo_total_resistance",
+     "text": "+#% total Resistance",
+     "type": "pseudo"
+    }
+   ]
+  },
+  {
+   "id": "explicit",
+   "label": "Explicit",
+   "entries": [
+    {
+     "id": "explicit.stat_1050105434",
+     "text": "# to maximum Mana",
+     "type": "explicit"
+    },
+    {
+     "id": "explicit.stat_3299347043",
+     "text": "# to maximum Life",
+     "type": "explicit"
+    },
+    {
+     "id": "explicit.stat_4220027924",
+     "text": "#% to Cold Resistance",
+     "type": "explicit"
+    },
+    {
+     "id": "explicit.stat_3372524247",
+     "text": "#% to Fire Resistance",
+     "type": "explicit"
+    },
+    {
+     "id": "explicit.stat_1671376347",
+     "text": "#% to Lightning Resistance",
+     "type": "explicit"
+    },
+    {
+     "id": "explicit.stat_3032590688",
+     "text": "Adds # to # Physical Damage to Attacks",
+     "type": "explicit"
+    },
+    {
+     "id": "explicit.stat_2923486259",
+     "text": "#% to Chaos Resistance",
+     "type": "explicit"
+    }
+   ]
+  },
+  {
+   "id": "implicit",
+   "label": "Implicit",
+   "entries": [
+    {
+     "id": "implicit.stat_2923486259",
+     "text": "#% to Chaos Resistance",
+     "type": "implicit"
+    },
+    {
+     "id": "implicit.stat_2901986750",
+     "text": "#% to all Elemental Resistances",
+     "type": "implicit"
+    },
+    {
+     "id": "implicit.stat_4220027924",
+     "text": "#% to Cold Resistance",
+     "type": "implicit"
+    },
+    {
+     "id": "implicit.stat_1671376347",
+     "text": "#% to Lightning Resistance",
+     "type": "implicit"
+    },
+    {
+     "id": "implicit.stat_3372524247",
+     "text": "#% to Fire Resistance",
+     "type": "implicit"
+    },
+    {
+     "id": "implicit.stat_3299347043",
+     "text": "# to maximum Life",
+     "type": "implicit"
+    },
+    {
+     "id": "implicit.stat_836936635",
+     "text": "Regenerate #% of maximum Life per second",
+     "type": "implicit"
+    },
+    {
+     "id": "implicit.stat_1978899297",
+     "text": "#% to all Maximum Elemental Resistances",
+     "type": "implicit"
+    }
+   ]
+  },
+  {
+   "id": "fractured",
+   "label": "Fractured",
+   "entries": [
+    {
+     "id": "fractured.stat_1050105434",
+     "text": "# to maximum Mana",
+     "type": "fractured"
+    },
+    {
+     "id": "fractured.stat_3299347043",
+     "text": "# to maximum Life",
+     "type": "fractured"
+    },
+    {
+     "id": "fractured.stat_4220027924",
+     "text": "#% to Cold Resistance",
+     "type": "fractured"
+    },
+    {
+     "id": "fractured.stat_1671376347",
+     "text": "#% to Lightning Resistance",
+     "type": "fractured"
+    },
+    {
+     "id": "fractured.stat_3372524247",
+     "text": "#% to Fire Resistance",
+     "type": "fractured"
+    },
+    {
+     "id": "fractured.stat_3032590688",
+     "text": "Adds # to # Physical Damage to Attacks",
+     "type": "fractured"
+    }
+   ]
+  },
+  {
+   "id": "enchant",
+   "label": "Enchant",
+   "entries": [
+    {
+     "id": "enchant.stat_1671376347",
+     "text": "#% to Lightning Resistance",
+     "type": "enchant"
+    },
+    {
+     "id": "enchant.stat_4220027924",
+     "text": "#% to Cold Resistance",
+     "type": "enchant"
+    },
+    {
+     "id": "enchant.stat_3372524247",
+     "text": "#% to Fire Resistance",
+     "type": "enchant"
+    },
+    {
+     "id": "enchant.stat_2923486259",
+     "text": "#% to Chaos Resistance",
+     "type": "enchant"
+    },
+    {
+     "id": "enchant.stat_3299347043",
+     "text": "# to maximum Life",
+     "type": "enchant"
+    },
+    {
+     "id": "enchant.stat_1050105434",
+     "text": "# to maximum Mana",
+     "type": "enchant"
+    }
+   ]
+  }
+ ]
+}

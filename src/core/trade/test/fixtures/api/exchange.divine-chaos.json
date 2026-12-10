@@ -1,0 +1,40 @@
+{
+ "id": "H4sIAAAAAAAAA6tWKi5JLCktVrKqVsovKMnMz1OyUsrPy8nMS1Wq1VHKSCxLVbKKVkrJLAOJxOoolSfmlYBEkjMS84uVYmsBGAdCw0EAAAA",
+ "complexity": null,
+ "result": {
+  "2858d49747a78fb287bd1793bc2b29b50dc5b58b67b350532790a1": {
+   "id": "8a6c35473c2858d49747a78fb287bd1793bc2b29b50dc5b58b67b350532790a1",
+   "item": null,
+   "listing": {
+    "indexed": "2026-11-25T21:05:20+00:00",
+    "account": {
+     "name": "E6blPb#5386",
+     "online": {
+      "league": "Runes of Aldur"
+     },
+     "lastCharacterName": "VolkPivozavr",
+     "language": "ru_RU",
+     "realm": "poe2"
+    },
+    "offers": [
+     {
+      "exchange": {
+       "currency": "divine",
+       "amount": 1,
+       "whisper": "{0} Божественная сфера"
+      },
+      "item": {
+       "currency": "chaos",
+       "amount": 9,
+       "stock": 185,
+       "id": "8a6c35473c2858d49747a78fb287bd1793bc2b29b50dc5b58b67b350532790a1",
+       "whisper": "{0} Сфера хаоса"
+      }
+     }
+    ],
+    "whisper": "@VolkPivozavr Здравствуйте, хочу купить у вас {0} за {1} в лиге Runes of Aldur"
+   }
+  }
+ },
+ "total": 1
+}

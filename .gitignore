@@ -1,0 +1,17 @@
+.scratch/
+
+target/
+node_modules/
+dist/
+
+vendor/
+src/core/pob/test/parity/builds/
+public/tree/
+src-tauri/gen/
+src-tauri/resources/
+
+.vitest/
+.venv/
+__pycache__/
+
+.DS_Store
