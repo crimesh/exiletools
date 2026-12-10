@@ -42,11 +42,15 @@ jobs:
       matrix:
         include:
           - os: macos-latest
-            bundle: src-tauri/target/release/bundle/**/*.dmg
+            bundle: src-tauri/target/release/bundle/dmg/*.dmg
           - os: windows-latest
-            bundle: src-tauri/target/release/bundle/**/*.{exe,msi}
+            bundle: |
+              src-tauri/target/release/bundle/nsis/*.exe
+              src-tauri/target/release/bundle/msi/*.msi
           - os: ubuntu-latest
-            bundle: src-tauri/target/release/bundle/**/*.{deb,AppImage}
+            bundle: |
+              src-tauri/target/release/bundle/deb/*.deb
+              src-tauri/target/release/bundle/appimage/*.AppImage
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v6

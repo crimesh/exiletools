@@ -87,6 +87,33 @@ fn a_staged_engine_carries_every_tree_version() {
 }
 
 #[test]
+fn a_staged_engine_carries_no_art() {
+    let staged = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("resources")
+        .join("pob-engine");
+    if !staged.join("lua").join("engine.lua").is_file() {
+        eprintln!("skipping: nothing staged, run 'pnpm engine'");
+        return;
+    }
+    let mut offenders = Vec::new();
+    let mut walk = vec![staged.clone()];
+    while let Some(dir) = walk.pop() {
+        for entry in std::fs::read_dir(&dir).expect("staged dir") {
+            let path = entry.expect("entry").path();
+            if path.is_dir() {
+                walk.push(path);
+                continue;
+            }
+            let ext = path.extension().and_then(|e| e.to_str()).unwrap_or_default();
+            if matches!(ext, "zst" | "png" | "jpg") {
+                offenders.push(path.display().to_string());
+            }
+        }
+    }
+    assert!(offenders.is_empty(), "staged art: {offenders:#?}");
+}
+
+#[test]
 fn boots_imports_and_equips_item_text() {
     // engine_root() is src/core/pob, so the vendored tree is three levels up.
     if !engine_root().join("../../../vendor/pob/src").is_dir() {
