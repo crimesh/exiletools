@@ -128,24 +128,33 @@ export class EngineSupervisor {
         pending.reject(error);
       }
       this.pending.clear();
+      // Same reason as below: a crash mid-boot must not look like a timeout.
+      this.bootWaiter?.failed(error.message);
+      this.bootWaiter = undefined;
     });
 
-    // Readiness is id 0.
+    // Readiness is id 0. A boot error rejects here too, so a parse failure reads as the Lua
+    // message rather than a timeout.
     await new Promise<void>((resolveReady, rejectReady) => {
-      const timer = setTimeout(
-        () =>
-          rejectReady(new Error(`pob engine did not boot within ${this.options.bootTimeoutMs}ms`)),
-        this.options.bootTimeoutMs,
-      );
-      const onReady = () => {
-        clearTimeout(timer);
-        resolveReady();
+      const timer = setTimeout(() => {
+        rejectReady(new Error(`pob engine did not boot within ${this.options.bootTimeoutMs}ms`));
+        this.child?.kill();
+      }, this.options.bootTimeoutMs);
+      this.bootWaiter = {
+        ready: () => {
+          clearTimeout(timer);
+          resolveReady();
+        },
+        failed: (message) => {
+          clearTimeout(timer);
+          rejectReady(new Error(cleanError(message)));
+          this.child?.kill();
+        },
       };
-      this.bootWaiter = onReady;
     });
   }
 
-  private bootWaiter: (() => void) | undefined;
+  private bootWaiter: { ready: () => void; failed: (message: string) => void } | undefined;
 
   private onStdout(chunk: string): void {
     this.buffer += chunk;
@@ -168,13 +177,10 @@ export class EngineSupervisor {
       return;
     }
     if (message.id === 0) {
-      if (message.error) {
-        this.options.onLog(`boot failed: ${message.error.message}`);
-        this.child?.kill();
-        return;
-      }
-      this.bootWaiter?.();
+      const waiter = this.bootWaiter;
       this.bootWaiter = undefined;
+      if (message.error) waiter?.failed(message.error.message ?? "boot failed");
+      else waiter?.ready();
       return;
     }
     const pending = message.id === undefined ? undefined : this.pending.get(message.id);

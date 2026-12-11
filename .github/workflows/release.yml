@@ -21,9 +21,14 @@ jobs:
           runtime: node@26
           cache: true
       - run: pnpm install --frozen-lockfile
-      # Some tests read the vendored tree at module load.
+      # Install from source to mirror `mlua`.
       - name: install luajit
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends luajit
+        run: |
+          git clone --depth 1 --branch v2.1 https://github.com/LuaJIT/LuaJIT.git /tmp/luajit
+          make -C /tmp/luajit -j"$(nproc)"
+          sudo make -C /tmp/luajit install
+          sudo ldconfig
+          luajit -v
       - name: cache the vendored PoB
         uses: actions/cache@v4
         with:

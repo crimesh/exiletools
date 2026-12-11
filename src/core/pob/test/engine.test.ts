@@ -1,6 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it } from "vite-plus/test";
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { chmodSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { EngineSupervisor, type EngineStats } from "../index";
 
 /**
@@ -531,5 +533,19 @@ describe("EngineSupervisor without an engine", () => {
   it("fails with a message that says what to run, not a spawn error", async () => {
     const broken = new EngineSupervisor({ pobRoot: "/definitely/not/here" });
     await expect(broken.start()).rejects.toThrow(/pnpm pob/);
+  });
+
+  it("surfaces a boot error instead of waiting out the timeout", async () => {
+    // A stand-in interpreter: a boot failure the engine itself reports, e.g. vendored Lua that
+    // does not parse, must reject with that message rather than look like a slow boot.
+    const fake = join(mkdtempSync(join(tmpdir(), "pob-boot-")), "luajit");
+    // `exec cat` keeps the child alive after its one line, the way a real boot keeps running.
+    writeFileSync(
+      fake,
+      '#!/bin/sh\necho \'{"id":0,"error":{"message":"boot: bad lua"}}\'\nexec cat\n',
+    );
+    chmodSync(fake, 0o755);
+    const broken = new EngineSupervisor({ luajit: fake, bootTimeoutMs: 60_000 });
+    await expect(broken.start()).rejects.toThrow(/boot: bad lua/);
   });
 });
