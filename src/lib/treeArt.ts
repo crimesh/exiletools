@@ -1,14 +1,12 @@
 /**
- * `pnpm tree` decodes PoB's zstd DDS atlases into WebP under `public/tree/`.
+ * `pnpm tree` copies PoB's tree atlases under `public/tree/`.
  * The atlas index loads first, so shapes draw while plates arrive. Undefined when unbuilt.
  */
 
 interface SheetMeta {
   file: string;
-  cellWidth: number;
-  cellHeight: number;
-  cols: number;
-  index: Record<string, number>;
+  /** [x, y, width, height] per asset name. */
+  rects: Record<string, [number, number, number, number]>;
 }
 
 /** A sprite inside a sheet, or a whole file. */
@@ -30,9 +28,9 @@ export interface ConnectorArt {
 export interface TreeArt {
   /** Node frame by overlay state name, e.g. `PSSkillFrameActive`. */
   frame(name: string): Sprite | undefined;
-  /** Node icon by the asset path PoB records, e.g. `Art/2DArt/SkillIcons/.../x.dds`. */
+  /** Node icon by the asset path PoB records, e.g. `Art/2DArt/SkillIcons/.../x.png`. */
   icon(path: string): Sprite | undefined;
-  /** Tree centre, class plate or ascendancy plate, by the name tree.json uses. */
+  /** Tree centre, class plate or ascendancy plate, by the name the tree data uses. */
   art(name: string): Sprite | undefined;
   /** Line connector or orbit arc art, by asset name, e.g. `CharacterOrbit3Normal`. */
   connector(name: string): ConnectorArt | undefined;
@@ -103,18 +101,10 @@ async function readTreeArt(base: string): Promise<TreeArt | undefined> {
       pending.push(
         loadImage(`${base}${meta.file}`).then((image) => {
           if (!image) return;
-          const isIcons = meta.file.startsWith("skills_");
-          for (const [asset, slice] of Object.entries(meta.index)) {
-            // tree.json numbers slices from 1, so the first slice of a sheet is index 1.
-            const cell = slice - 1;
-            const sprite = {
-              image,
-              sx: (cell % meta.cols) * meta.cellWidth,
-              sy: Math.floor(cell / meta.cols) * meta.cellHeight,
-              sw: meta.cellWidth,
-              sh: meta.cellHeight,
-            };
-            (isIcons ? icons : frames).set(asset, sprite);
+          // `skills` holds node icons, the rest hold frames.
+          const into = meta.file.startsWith("skills") ? icons : frames;
+          for (const [asset, [x, y, w, h]] of Object.entries(meta.rects)) {
+            into.set(asset, { image, sx: x, sy: y, sw: w, sh: h });
           }
         }),
       );

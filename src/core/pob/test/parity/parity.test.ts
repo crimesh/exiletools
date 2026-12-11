@@ -30,22 +30,25 @@ const MATERIAL_REL = 0.01;
 
 /**
  * What we achieve per corpus build. `exact: true` means every recorded number is reproduced to a
- * millionth. The drift is in the files, not the engine: none were re-recorded after PoB 0.24.0
- * changed its maths, which `agrees with PoB's own re-save` below proves. These numbers may only go
- * down: a change that makes one worse is a regression, investigate before touching it.
+ * millionth. The drift is in the files, not the engine: none were re-recorded after PoB changed its
+ * maths, which `agrees with PoB's own re-save` below proves. Between bumps of the vendored PoB these
+ * numbers may only go down: a change that makes one worse is a regression, investigate before
+ * touching it. A version bump is the one exception, and the re-save check is what keeps it honest.
  */
 const EXPECTED: Record<
   string,
   { exact: true } | { exact: false; material: number; worst: number }
 > = {
   // One row per id in ids.txt, named as `scripts/parity.js` writes it (id plus .xml). All were
-  // written by an older PoB than the vendored 0.24.0, so the file's own numbers drift. Each still
-  // agrees with PoB's own re-save (asserted below), so the drift is PoB's maths moving. Otherwise
-  // record how many keys may drift and the worst relative drift, and only ever lower those.
+  // written by an older PoB than the vendored 0.25.0, so the file's own numbers drift. Each still
+  // agrees with PoB's own re-save (asserted below), so the drift is PoB's maths moving: 0.25.0 is
+  // the 1.0 release, and it rebalanced enough that 2c994's hit damage now computes as 0 while its
+  // poison remains. Record how many keys may drift and the worst relative drift, and lower those
+  // again once the corpus is re-recorded on 1.0.
   "2c992": { exact: false, material: 2, worst: 4.3e10 },
-  "2c993": { exact: false, material: 6, worst: 2.5e10 },
-  "2c994": { exact: false, material: 7, worst: 2.5e10 },
-  "2c995": { exact: false, material: 18, worst: 3e10 },
+  "2c993": { exact: false, material: 8, worst: 2.5e10 },
+  "2c994": { exact: false, material: 13, worst: 2.5e10 },
+  "2c995": { exact: false, material: 19, worst: 3e10 },
 };
 
 interface Corpus {

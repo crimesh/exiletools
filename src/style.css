@@ -2250,9 +2250,6 @@ body.is-overlay::-webkit-scrollbar {
   color: var(--accent-2);
 }
 
-.nearby {
-  gap: var(--space-3);
-}
 .each {
   display: block;
   font-size: 0.75rem;

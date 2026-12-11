@@ -29,8 +29,6 @@ export interface TreeNode {
   ascendancy: string | null;
   notable: boolean;
   mastery: boolean;
-  /** The three oils to anoint this notable, null if it cannot be anointed. */
-  recipe: string[] | null;
   /** Frame sprites when the node overrides them (ascendancy nodes). */
   overlay: { normal: string; path: string; alloc: string } | null;
 }

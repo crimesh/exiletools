@@ -4,9 +4,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-# PoB-PoE2 0.24.0. Bump together with the tree data version.
+# PoB-PoE2 0.25.0. Bump together with the tree data version.
 repo="PathOfBuildingCommunity/PathOfBuilding-PoE2"
-commit="${POB_COMMIT:-473b801a0c64ab8d735f92077334e49134c4c8c5}"
+commit="${POB_COMMIT:-9a094f80853e72e5ca4a71530363dd5ea478dcb0}"
 dest=vendor/pob
 
 if [ -f "$dest/.pob-version" ] && [ "$(cut -d' ' -f1 "$dest/.pob-version")" = "$commit" ]; then

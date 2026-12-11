@@ -15,7 +15,9 @@ const tier = (weight: number, weighed: boolean): CraftTier => ({
 
 describe("the fixture", () => {
   it("carries the game weights poe2db publishes, not PoB flat ones", () => {
-    expect(Object.keys(weights.weights).length).toBeGreaterThan(1400);
+    // 1.0 trimmed the pool from 1558 mods to 1150, so this is a floor with room, not a target:
+    // losing a few hundred more at once means the join against poe2db's rows broke.
+    expect(Object.keys(weights.weights).length).toBeGreaterThan(1000);
     expect(new Set(Object.values(weights.baseSlot)).size).toBeGreaterThan(45);
     // A tier-1 mod is not the same weight as a tier-3 of the same group.
     expect(weights.weights.GlobalMeleeSkillGemLevel1!.Amulets).toBe(500);

@@ -271,7 +271,7 @@ export function App() {
         </header>
         {sheet && <Shortcuts screens={screens.length} onClose={() => setSheet(false)} />}
 
-        {screen === "price" && <PriceCheckScreen onOpen={() => setScreen("price")} />}
+        {screen === "price" && <PriceCheckScreen />}
         {screen === "waystone" && <WaystoneScreen />}
         {screen === "planner" && <PlannerScreen />}
         {screen === "economy" && <EconomyScreen />}

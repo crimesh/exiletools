@@ -1,13 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
-import type {
-  EngineStats as Sheet,
-  GearSlot,
-  JewelSocket,
-  TreeNode,
-} from "../../../src/core/pob/types";
+import { useEffect, useState } from "react";
+import type { EngineStats as Sheet, GearSlot, JewelSocket } from "../../../src/core/pob/types";
 import { ConfirmButton } from "../../components/ConfirmButton";
-import { Picker } from "../../components/Picker";
-import { withAnoint } from "../../lib/anoint";
 import { importText, shareBuild, sourceUrl } from "../../lib/buildsites";
 import { engine } from "../../lib/ipc";
 import { copyText, openExternal } from "../../lib/env";
@@ -32,9 +25,6 @@ export function ItemsTab() {
   const [engineVersion, setEngineVersion] = useState<string | undefined>();
   // The slot open for editing, and its text.
   const [editing, setEditing] = useState<{ slot: string; text: string } | undefined>(undefined);
-  // Loaded on demand, the tree is large and only the amulet needs this list.
-  const [anoints, setAnoints] = useState<TreeNode[] | undefined>(undefined);
-  const [anointPick, setAnointPick] = useState("");
   // WKWebView returns null from window.prompt, so a name is an input, not a prompt.
   const [loadoutName, setLoadoutName] = useState("");
   /** The build whose name is open for editing, and the draft. One at a time. */
@@ -52,19 +42,6 @@ export function ItemsTab() {
   const removeLoadout = useSavedBuild((s) => s.removeLoadout);
   const activeBuild = useSavedBuild((s) => s.builds.find((build) => build.id === s.activeId));
   const stored = builds.find((build) => build.id === activeId);
-  // Sorted, the only browseable order for a 16-entry datalist. Oils stay in the hint, so a pick
-  // is an exact name.
-  const anointOptions = useMemo(
-    () =>
-      (anoints ?? [])
-        .map((node) => ({ path: node.name, name: node.name }))
-        .sort((a, b) => a.name.localeCompare(b.name)),
-    [anoints],
-  );
-  const anointOils = (name: string) =>
-    (anoints ?? []).find((node) => node.name === name)?.recipe?.join(", ") ??
-    "three oils are needed";
-
   // The engine boots lazily, so ask early and surface a missing PoB before the first import.
   useEffect(() => {
     let cancelled = false;
@@ -174,23 +151,6 @@ export function ItemsTab() {
       setSlots(result.slots);
       setJewels(result.jewels ?? []);
       setEditing(undefined);
-      await saveLiveBuild();
-    });
-
-  // An anoint is an item mod, so write the line PoB reads.
-  const anoint = (notable: string) =>
-    withBusy(async () => {
-      const amulet = slots.find((slot) => slot.slot === "Amulet");
-      // Without an amulet there is nothing to anoint.
-      const raw = amulet?.item?.raw;
-      if (raw === undefined || raw === "") {
-        setError("equip an amulet first, an anoint lives on the amulet");
-        return;
-      }
-      const result = await engine.setItem(withAnoint(raw, notable), "Amulet");
-      setStats(result.stats);
-      setSlots(result.slots);
-      setJewels(result.jewels ?? []);
       await saveLiveBuild();
     });
 
@@ -563,38 +523,6 @@ export function ItemsTab() {
                 )}
               </div>
             ))}
-          </div>
-        )}
-
-        {slots.some((slot) => slot.slot === "Amulet") && (
-          <div className="stack after section">
-            <span className="label">anoint</span>
-            {anoints === undefined ? (
-              <button
-                className="linklike"
-                disabled={busy}
-                onClick={() =>
-                  void engine
-                    .tree()
-                    .then((data) => setAnoints(data.nodes.filter((node) => node.recipe !== null)))
-                }
-              >
-                load anoint notables
-              </button>
-            ) : (
-              <>
-                <Picker
-                  value={anointPick}
-                  onChange={(name) => {
-                    setAnointPick(name);
-                    void anoint(name);
-                  }}
-                  options={anointOptions}
-                  label="anoint notable"
-                />
-                <span className="hint">{anointOils(anointPick)}</span>
-              </>
-            )}
           </div>
         )}
 

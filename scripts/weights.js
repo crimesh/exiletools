@@ -7,6 +7,8 @@
 
 import { readFile, writeFile } from "node:fs/promises";
 
+// shortcut: a slot poe2db has no modifier page for keeps the previous file's weights, because one
+// missing page must not block the other 49. Re-run when the Tower/Targe/Crest shield pages appear.
 const SLOTS = [
   "Amulets",
   "Belts",
@@ -32,9 +34,9 @@ const SLOTS = [
   "Two_Hand_Maces",
   "Two_Hand_Swords",
   "Bucklers",
-  "Shields_str",
-  "Shields_str_dex",
-  "Shields_str_int",
+  "Tower_Shields",
+  "Targes",
+  "Crest_Shields",
   "Gloves_str",
   "Gloves_dex",
   "Gloves_int",
@@ -135,15 +137,33 @@ const baseNames = (html) => [
 const ids = await pobIds();
 const baseSlot = {};
 const weights = {};
+const path = new URL("../src/core/data/weights.json", import.meta.url);
+const previous = await readFile(path, "utf8").then(JSON.parse, () => ({}));
+const skipped = [];
 
 for (const slot of SLOTS) {
   const response = await fetch(`https://poe2db.tw/us/${slot}`, {
     headers: { "user-agent": "exiletool/1.0 (weights refresh)" },
   });
+  if (response.status === 404) {
+    let kept = 0;
+    for (const [id, bySlot] of Object.entries(previous.weights ?? {})) {
+      if (bySlot[slot] === undefined) continue;
+      (weights[id] ??= {})[slot] = bySlot[slot];
+      kept += 1;
+    }
+    for (const [name, where] of Object.entries(previous.baseSlot ?? {})) {
+      if (where === slot) baseSlot[name] = slot;
+    }
+    console.log(`${slot}: no modifier page yet, kept ${kept} weights`);
+    skipped.push(slot);
+    continue;
+  }
   if (!response.ok) throw new Error(`${slot}: HTTP ${response.status}`);
   const html = await response.text();
-  for (const name of baseNames(html)) baseSlot[name] ??= slot;
   const { rows: weighted, unmatched } = rows(html, ids);
+  // A page with no rows is an item index, not a modifier table: it names bases but cannot weigh them.
+  if (weighted.length > 0) for (const name of baseNames(html)) baseSlot[name] ??= slot;
   for (const { id, weight } of weighted) (weights[id] ??= {})[slot] = weight;
   const note = unmatched ? `, ${unmatched} rows matched no PoB mod` : "";
   console.log(`${slot}: ${weighted.length} weighted tiers${note}`);
@@ -151,8 +171,8 @@ for (const slot of SLOTS) {
 }
 
 const out = { source: "poe2db DropChance, joined to PoB mod ids", baseSlot, weights };
-const path = new URL("../src/core/data/weights.json", import.meta.url);
 await writeFile(path, `${JSON.stringify(out)}\n`);
 console.log(
   `wrote ${path.pathname}: ${Object.keys(weights).length} mods, ${Object.keys(baseSlot).length} bases`,
 );
+if (skipped.length) console.log(`skipped, no poe2db page yet: ${skipped.join(", ")}`);

@@ -19,7 +19,6 @@ function node(over: Partial<TreeNode> & { id: number }): TreeNode {
     ascendancy: null,
     notable: false,
     mastery: false,
-    recipe: null,
     overlay: null,
     ...over,
   };

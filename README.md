@@ -35,7 +35,7 @@ Downloads are on the [releases page](https://github.com/crimesh/exiletools/relea
 
 ## Develop
 
-Requires Rust, Node, and [uv](https://docs.astral.sh/uv):
+Requires Rust and Node:
 
 ```sh
 pnpm install

@@ -1,5 +1,5 @@
 # Builds the installers and attaches them to a draft release on any `v*` tag:
-#   git tag v0.5.5 && git push --tags
+#   git tag v1.0.0 && git push --tags
 name: release
 
 on:
@@ -59,9 +59,6 @@ jobs:
         with:
           runtime: node@26
           cache: true
-
-      # `scripts/tree.sh` runs `scripts/tree.py` through `uv run --script`.
-      - uses: astral-sh/setup-uv@v10.4.2
 
       # Tauri's package list.
       - name: linux packages

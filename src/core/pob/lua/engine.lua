@@ -310,10 +310,9 @@ local function clearItem(params)
   return itemsData()
 end
 
--- Retarget targetVersion: an unknown one pops a GUI conversion and leaves savers nil. Rewriting
--- a shipped treeVersion reinterprets node ids (0_4 builds lost 2-3 nodes), so refuse an unshipped
--- one: ids are renumbered between trees. PoB's UI pops "Unknown Passive Tree Version"
--- (Classes/TreeTab.lua), headless does not.
+-- Retarget targetVersion: an unknown one pops a GUI conversion and leaves savers nil. A treeVersion
+-- this PoB does not ship reinterprets node ids, so refuse it: PoB's UI pops "Unknown Passive Tree
+-- Version" (Classes/TreeTab.lua) and headless never sees that.
 local function normalizeVersions(xmlText)
   local text = xmlText:gsub('targetVersion="[%w_%.]+"', 'targetVersion="' .. tostring(liveTargetVersion) .. '"')
   local unknown
@@ -465,8 +464,6 @@ local function treeData()
       -- The flag, not the modlist.
       notable = node.isNotable or false,
       mastery = node.type == 'Mastery',
-      -- Only anoint notables carry a recipe, three oil names.
-      recipe = node.recipe or json.null,
       -- Ascendancy nodes name their own frames (OracleFrameSmallAllocated).
       overlay = node.overlay and node.overlay.alloc and {
         normal = node.overlay.unalloc,
@@ -656,8 +653,8 @@ local function skillsData()
   return { groups = groups, main = build.mainSocketGroup, stats = currentStats() }
 end
 
--- Every gem a build can socket, 966 entries, so the UI needs no copy. Filter on gem type, not
--- `naturalMaxLevel`: all 567 supports carry 1 there.
+-- Every gem a build can socket, 970 entries, so the UI needs no copy. Filter on gem type, not
+-- `naturalMaxLevel`: all 568 supports carry 1 there.
 -- shortcut: duplicate gems (Poison I vs Poison II) all appear, the UI groups by name.
 local function gemList()
   local gems = {}

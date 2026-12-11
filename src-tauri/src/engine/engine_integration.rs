@@ -34,7 +34,7 @@ fn a_staged_engine_answers_every_method_the_ui_calls() {
     }
 }
 
-/// Every tree version, not just the newest: an old build has `treeVersion="0_4"` and PoB throws
+/// Every tree version, not just the newest: a build saved on an older tree names it, and PoB throws
 /// `Classes/PassiveTree.lua:64: attempt to index local 'page' (a nil value)` without it.
 #[test]
 fn a_staged_engine_carries_every_tree_version() {
@@ -164,9 +164,10 @@ fn boots_imports_and_equips_item_text() {
         nodes.len()
     );
     let classes = tree["classes"].as_array().expect("classes array");
+    // 1.0 added Druid and Huntress to the six that shipped in early access.
     assert_eq!(
         classes.len(),
-        8,
+        10,
         "every class must be offered, got {classes:?}"
     );
     assert!(
@@ -212,8 +213,8 @@ fn boots_imports_and_equips_item_text() {
     // Skills: a link with a support must raise DPS, and the catalogue must include supports.
     let gems = state.gems(None).expect("gems");
     let all = gems["gems"].as_array().expect("gem array");
-    assert_eq!(all.len(), 966, "every gem, supports too");
-    assert!(all.iter().filter(|g| g["support"] == true).count() == 567);
+    assert_eq!(all.len(), 970, "every gem, supports too");
+    assert!(all.iter().filter(|g| g["support"] == true).count() == 568);
 
     let dps_before = state.stats(None).expect("stats")["stats"]["TotalDPS"]
         .as_f64()

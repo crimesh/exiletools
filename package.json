@@ -1,19 +1,19 @@
 {
   "name": "exiletools",
-  "version": "0.5.5",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "tauri dev",
     "dev:pre": "vp dev",
     "build": "tauri build",
-    "build:pre": "bash scripts/tree.sh && node scripts/engine.js && vp build",
+    "build:pre": "node scripts/tree.js && node scripts/engine.js && vp build",
     "test": "vp test",
     "fmt": "vp fmt",
     "lint": "vp lint",
     "check": "vp check",
     "pob": "bash scripts/pob.sh",
-    "tree": "bash scripts/tree.sh",
+    "tree": "node scripts/tree.js",
     "engine": "node scripts/engine.js",
     "weights": "node scripts/weights.js",
     "windows": "bash scripts/windows.sh"
@@ -28,6 +28,7 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@napi-rs/image": "^1.16.1",
     "@tauri-apps/cli": "^2.13.0",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",

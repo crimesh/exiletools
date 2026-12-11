@@ -30,7 +30,7 @@ function headersOf(init: HeadersInit | undefined): Record<string, string> {
 }
 
 /** GGG's developer docs ask for `OAuth {clientId}/{version} (contact: {contact})`. */
-const DEFAULT_USER_AGENT = "OAuth exiletools/0.5.5 (contact: github.com/crimesh/exiletools)";
+const DEFAULT_USER_AGENT = "OAuth exiletools/1.0.0 (contact: github.com/crimesh/exiletools)";
 
 /** No-op default: the real app always passes a RateLimiter, tests pass a fake. */
 const NULL_LIMITER: Limiter = {
@@ -176,7 +176,14 @@ export class TradeClient {
   /** Never hardcoded, a stale league 404s every search. Challenge league first, Standard last,
    * so the first entry is the right default. */
   async leagues(): Promise<string[]> {
-    const res = await this.request(staticDataUrl(this.context, "leagues"));
+    const ids = await this.leagueList("");
+    // The edge caches this for 4 h, and a body cached empty around a patch leaves a fresh install
+    // with no league to pick. Ask again past the cache before believing the empty answer.
+    return ids.length > 0 ? ids : this.leagueList(`?_=${Date.now()}`);
+  }
+
+  private async leagueList(query: string): Promise<string[]> {
+    const res = await this.request(staticDataUrl(this.context, "leagues") + query);
     if (!res.ok) throw new Error(`leagues: HTTP ${res.status}`);
     const body = (await res.json()) as { result?: Array<{ id: string; realm: string }> };
     return (body.result ?? []).filter((entry) => entry.realm === REALM).map((entry) => entry.id);

@@ -25,14 +25,13 @@ import { isTauri, openExternal } from "../../lib/env";
 import { Budget } from "../../components/Budget";
 import { byDanger, modWeight, readWaystone, unrecognised } from "../../lib/waystone";
 import { useWaystones } from "../../store/waystone";
-import { sameSession } from "../../lib/related";
 import { shortAmount } from "../../lib/trade";
 import { shownLeague } from "../../lib/league";
 import { CurrencyPanel, currencyItem } from "./CurrencyPanel";
 import { PRICE_FOCUS, PRICE_RUN } from "../../lib/keys";
 
-/** Every screen but this one needs telling where to go, so the callback is passed in. */
-export function PriceCheckScreen({ onOpen }: { onOpen: () => void }) {
+/** The one screen that needs no navigation callback: it is where the others send you. */
+export function PriceCheckScreen() {
   const {
     rawText,
     setText,
@@ -87,8 +86,6 @@ export function PriceCheckScreen({ onOpen }: { onOpen: () => void }) {
   const waystoneOverrides = useWaystones(
     (s) => s.profiles.find((profile) => profile.id === s.active)?.overrides,
   );
-  const historyEntries = useHistory((s) => s.entries);
-  const nearby = sameSession(historyEntries, rawText);
   // Waystones get a danger score from the same text.
   const dangerOptions = waystoneOverrides === undefined ? {} : { overrides: waystoneOverrides };
   const danger = readWaystone(rawText, dangerOptions);
@@ -376,31 +373,6 @@ export function PriceCheckScreen({ onOpen }: { onOpen: () => void }) {
           </p>
         )}
       </section>
-
-      {/* What else was checked in the same sitting. Local history only, no extra search. */}
-      {nearby.length > 0 && (
-        <section className="card">
-          <div className="card-head">
-            <h2>checked around this one</h2>
-            <span className="hint">same 15 minutes, from the history</span>
-          </div>
-          <div className="row nearby">
-            {nearby.map((entry) => (
-              <button
-                key={entry.id}
-                className="linklike"
-                onClick={() => {
-                  setText(entry.text);
-                  onOpen();
-                }}
-                title={entry.text.split("\n").slice(0, 3).join(" · ")}
-              >
-                {entry.label}
-              </button>
-            ))}
-          </div>
-        </section>
-      )}
 
       {/* A waystone is an item, so the same text scores it. */}
       {danger && (

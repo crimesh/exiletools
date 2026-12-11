@@ -16,7 +16,7 @@ use tauri::{AppHandle, Manager};
 use tauri_plugin_http::reqwest;
 
 const FIREHOSE: &str = "https://web.poecdn.com/api/currency-exchange/poe2";
-const USER_AGENT: &str = "OAuth exiletools/0.5.5 (contact: github.com/crimesh/exiletools)";
+const USER_AGENT: &str = "OAuth exiletools/1.0.0 (contact: github.com/crimesh/exiletools)";
 /// Kept so a restart mid-day still has a recent series.
 const KEEP_HOURLY: u64 = 30;
 /// One snapshot per day for the week the UI reports on.

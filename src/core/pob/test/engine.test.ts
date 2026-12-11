@@ -245,9 +245,9 @@ describe.skipIf(!available)("EngineSupervisor (real PoB engine)", () => {
 
   it("offers the gem catalogue the UI autocompletes from", async () => {
     const gems = await engine.gems();
-    // All 966 gems, supports included: filtering on naturalMaxLevel would drop all 567 of them.
-    expect(gems.length).toBe(966);
-    expect(gems.filter((g) => g.support)).toHaveLength(567);
+    // Every gem, supports included: filtering on naturalMaxLevel would drop all the supports.
+    expect(gems.length).toBe(970);
+    expect(gems.filter((g) => g.support)).toHaveLength(568);
     const fireball = gems.find((g) => g.name === "Fireball");
     expect(fireball).toBeDefined();
     expect(fireball?.level).toBe(20);
@@ -302,12 +302,12 @@ describe.skipIf(!available)("EngineSupervisor (real PoB engine)", () => {
     await expect(engine.selectAscendancy("NotAnAscendancy")).rejects.toThrow(/unknown ascendancy/);
   }, 60_000);
 
-  it("imports a build whose targetVersion predates this engine", async () => {
+  it("imports a build written for an older tree", async () => {
     // A version mismatch makes Init() pop a GUI conversion and return early. The engine retargets
-    // first, so a stale build still loads: a stale targetVersion alone must not stop an import.
+    // first, so an older build still loads: a stale targetVersion alone must not stop an import.
     const stale = `<?xml version="1.0"?><PathOfBuilding2>
-      <Build level="92" targetVersion="0_1" className="Ranger"/><Tree activeSpec="1">
-      <Spec treeVersion="0_1" classId="2" nodes="10101"/></Tree><Skills/><Items/><Config/></PathOfBuilding2>`;
+      <Build level="92" targetVersion="0_4" className="Ranger"/><Tree activeSpec="1">
+      <Spec treeVersion="0_4" classId="2" nodes="10101"/></Tree><Skills/><Items/><Config/></PathOfBuilding2>`;
     const imported = (await engine.importBuild(stale)) as unknown as {
       stats: EngineStats;
       level: number;
@@ -515,11 +515,11 @@ describe.skipIf(!available)("EngineSupervisor (real PoB engine)", () => {
   }, 60_000);
 
   it("can select every class the tree offers", async () => {
-    // `tree.classes` is keyed by integerId (1,2,3,6,7,8,9,10,11, no 4), so an ipairs scan once
-    // hid five of eight classes behind "unknown class".
+    // `tree.classes` is keyed by integerId with no 5, so an ipairs scan stops after 4 and hides
+    // the rest behind "unknown class".
     const { classes } = await engine.tree();
     const names = classes.map((cls) => cls.name);
-    expect(names).toHaveLength(8);
+    expect(names.length).toBeGreaterThan(4);
     for (const name of names) {
       const result = await engine.selectClass(name);
       expect(result.className).toBe(name);

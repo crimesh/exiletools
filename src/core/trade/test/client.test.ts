@@ -260,6 +260,28 @@ describe("TradeClient", () => {
     ).rejects.toThrow(/search: HTTP 400/);
   });
 
+  it("asks again past the edge cache when the league list comes back empty", async () => {
+    // Observed 2026-12-11: pathofexile.com served {"result":[]} from cache while the origin
+    // listed the new league, so a fresh install had no league to pick.
+    const { fetchImpl, calls } = fakeFetch([
+      { body: { result: [] } },
+      { body: { result: [{ id: "Conquerors of Wraeclast", realm: "poe2" }] } },
+    ]);
+    const client = new TradeClient({ context: defaultContext(), fetchImpl, limiter: noLimiter });
+    expect(await client.leagues()).toEqual(["Conquerors of Wraeclast"]);
+    expect(calls).toHaveLength(2);
+    expect(calls[1]?.url).toMatch(/\/data\/leagues\?_=\d+/);
+  });
+
+  it("does not ask twice when the league list is there", async () => {
+    const { fetchImpl, calls } = fakeFetch([
+      { body: { result: [{ id: "Standard", realm: "poe2" }] } },
+    ]);
+    const client = new TradeClient({ context: defaultContext(), fetchImpl, limiter: noLimiter });
+    expect(await client.leagues()).toEqual(["Standard"]);
+    expect(calls).toHaveLength(1);
+  });
+
   it("skips the network entirely when fetching zero ids", async () => {
     const { fetchImpl, calls } = fakeFetch([]);
     const client = new TradeClient({ context: defaultContext(), fetchImpl, limiter: noLimiter });

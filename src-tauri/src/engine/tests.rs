@@ -190,8 +190,8 @@ fn io_open_shim_leaves_absolute_windows_paths_alone() {
         (r"\\server\share\shim.lua", r"\\server\share\shim.lua"),
         // Relative: resolved against PoB's source, which is what PoB's own loaders expect.
         (
-            "TreeData/0_5/tree.lua",
-            r"C:\app\pob\src/TreeData/0_5/tree.lua",
+            "TreeData/1_0/tree.lua",
+            r"C:\app\pob\src/TreeData/1_0/tree.lua",
         ),
         ("shim.lua", r"C:\app\pob\src/shim.lua"),
     ];

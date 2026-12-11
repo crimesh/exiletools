@@ -1,6 +1,5 @@
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vite-plus/test";
-import { LATEST_TREE } from "./latestTree";
+import { LATEST_TREE, readTree } from "./latestTree";
 import type { Plate, TreeNode } from "../src/core/pob/types";
 import { linkShapes } from "../src/lib/connectors";
 
@@ -8,16 +7,34 @@ import { linkShapes } from "../src/lib/connectors";
  * Real tree, checked against itself: every link's art has to start on one node and stop on the
  * other, or the tree renders with lines floating off the nodes.
  *
- * Node positions derived as PoB does (`PassiveTree.lua:529-531`), since tree.json stores only
+ * Node positions derived as PoB does (`PassiveTree.lua:529-531`), since the tree data stores only
  * group, orbit and orbit index.
  */
-const raw = JSON.parse(readFileSync(`vendor/pob/src/TreeData/${LATEST_TREE}/tree.json`, "utf8"));
+const raw = readTree(LATEST_TREE) as {
+  constants: { orbitRadii: number[]; orbitAnglesByOrbit: number[][] };
+  groups: Array<{ nodes: number[]; x: number; y: number } | null>;
+  nodes: Record<
+    string,
+    Record<string, never> & {
+      group?: number;
+      orbit?: number;
+      orbitIndex?: number;
+      name?: string;
+      ascendancyName?: string;
+      connections?: Array<{ id: number; orbit: number }>;
+    }
+  >;
+  classes: Array<{
+    background: Plate;
+    ascendancies: Array<{ background: Plate }>;
+  }>;
+};
 
 const orbitRadii: number[] = raw.constants.orbitRadii;
 const angles: number[][] = raw.constants.orbitAnglesByOrbit;
 /**
- * tree.json numbers groups from 1 (`PassiveTree.lua:268` indexes `self.groups[node.g]`, which the
- * loader builds 1-based), and leaves null where a group no longer has nodes.
+ * Groups are numbered from 1 (`PassiveTree.lua:268` indexes `self.groups[node.g]`, which the loader
+ * builds 1-based), and null where a group no longer has nodes.
  */
 const groups: Array<{ nodes: number[]; x: number; y: number } | null> = raw.groups;
 const groupAt = (id: number) => groups[id - 1] ?? undefined;
@@ -61,7 +78,6 @@ for (const [id, data] of Object.entries(raw.nodes) as Array<
     ascendancy: data.ascendancyName ?? null,
     notable: false,
     mastery: false,
-    recipe: null,
     overlay: null,
   });
 }
@@ -144,8 +160,11 @@ describe("the tree art", () => {
         plates.push(ascendancy.background);
       }
     }
-    // Every class and ascendancy, each with a painting of its own.
-    expect(plates.length).toBe(8 + 23);
+    // Every class and ascendancy, each with a painting of its own. The count is the tree's own,
+    // since a release adds ascendancies without this test knowing.
+    expect(plates.length).toBe(
+      raw.classes.length + raw.classes.reduce((sum, cls) => sum + cls.ascendancies.length, 0),
+    );
     for (const plate of plates) {
       expect(plate.width).toBeGreaterThan(0);
       expect(plate.height).toBeGreaterThan(0);

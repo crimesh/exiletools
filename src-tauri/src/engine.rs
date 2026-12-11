@@ -487,7 +487,7 @@ pub fn engine_skills(engine: State<'_, EngineState>) -> Result<Value, String> {
     engine.skills(None)
 }
 
-/// The gem catalogue, 966 entries, for autocomplete.
+/// The gem catalogue, 970 entries, for autocomplete.
 #[tauri::command]
 pub fn engine_gems(engine: State<'_, EngineState>) -> Result<Value, String> {
     engine.gems(None)
