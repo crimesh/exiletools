@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vite-plus/test";
+import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import type { ItemsData } from "../src/core/pob/types";
 
 /**
@@ -45,10 +45,17 @@ vi.mock("../src/lib/ipc", () => ({
   },
 }));
 
+// Another file may already have loaded `compare` through the real ipc, so start from a clean
+// registry or this file's mock never takes effect.
+vi.resetModules();
 const { compareAgainstBuild, compareAllAgainstBuild, compareBuilds } =
   await import("../src/lib/compare");
 
 describe("comparisons against the one live build", () => {
+  beforeEach(() => {
+    calls.length = 0;
+  });
+
   it("wait for each other, so every swap is undone before the next starts", async () => {
     const [first, second] = await Promise.all([
       compareAgainstBuild("first"),
@@ -61,7 +68,6 @@ describe("comparisons against the one live build", () => {
   });
 
   it("puts the loaded build back after a compared build, in the same queue", async () => {
-    calls.length = 0;
     const [compared] = await Promise.all([compareBuilds("theirs"), compareAgainstBuild("first")]);
     expect(calls).toEqual([
       "code",

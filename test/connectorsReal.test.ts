@@ -10,7 +10,7 @@ import { linkShapes } from "../src/lib/connectors";
  * Node positions derived as PoB does (`PassiveTree.lua:529-531`), since the tree data stores only
  * group, orbit and orbit index.
  */
-const raw = readTree(LATEST_TREE) as {
+const tree = readTree(LATEST_TREE) as {
   constants: { orbitRadii: number[]; orbitAnglesByOrbit: number[][] };
   groups: Array<{ nodes: number[]; x: number; y: number } | null>;
   nodes: Record<
@@ -28,6 +28,15 @@ const raw = readTree(LATEST_TREE) as {
     background: Plate;
     ascendancies: Array<{ background: Plate }>;
   }>;
+};
+
+/** Skipped without LuaJIT or the vendor, like the engine tests: this parses the real tree. */
+const available = tree !== undefined;
+const raw = tree ?? {
+  constants: { orbitRadii: [], orbitAnglesByOrbit: [] },
+  groups: [],
+  nodes: {},
+  classes: [],
 };
 
 const orbitRadii: number[] = raw.constants.orbitRadii;
@@ -94,7 +103,7 @@ for (const [id, data] of Object.entries(raw.nodes) as Array<
 
 const size = (name: string) => ({ width: name.includes("LineConnector") ? 1435 : 346, height: 29 });
 
-describe("the real tree", () => {
+describe.skipIf(!available)("the real tree", () => {
   it("has enough nodes and links to be worth checking", () => {
     expect(node.size).toBeGreaterThan(4000);
     expect(links.length).toBeGreaterThan(2000);
@@ -149,7 +158,7 @@ describe("the real tree", () => {
   });
 });
 
-describe("the tree art", () => {
+describe.skipIf(!available)("the tree art", () => {
   it("names a plate for every class and ascendancy", () => {
     const plates: Plate[] = [];
     for (const cls of raw.classes) {
