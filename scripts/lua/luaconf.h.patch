@@ -1,0 +1,11 @@
+--- a/src/luaconf.h
++++ b/src/luaconf.h
+@@ -128,7 +128,7 @@
+ @@ environment, used to access global names.
+ ** CHANGE it if you do not like this name.
+ */
+-#define LUA_ENV		"_ENV"
++#define LUA_ENV		"(luajit-env)"
+ 
+ 
+ /*

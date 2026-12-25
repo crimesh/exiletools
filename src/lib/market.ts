@@ -1,16 +1,24 @@
 import { invoke } from "@tauri-apps/api/core";
 import {
-  changePercent,
-  flips,
-  resolvePrices,
+  buildMarket,
+  marketsOf,
+  reduceFeed,
   type Anchor,
-  type Flip,
-  type PricePoint,
+  type FlipCard,
+  type MarketData,
+  type Row,
   type Snapshot,
-} from "../../src/core/data";
-import type { StaticEntry } from "../../src/core/trade";
+  type StaticEntry,
+} from "../core/data";
 import { isTauri } from "./env";
-import { client } from "./trade";
+
+export type { FlipCard, MarketData, Row };
+
+/** Empty `VITE_API` means the worker's own origin, which is how the page is deployed. */
+const API = ((import.meta.env.VITE_API as string | undefined) ?? "").replace(/\/$/, "");
+const ASSETS = (import.meta.env.VITE_ASSETS as string | undefined) ?? "https://www.pathofexile.com";
+
+const api = (path: string): string => `${API}${path}`;
 
 /** The exchange answers in exalted, every market quotes through chaos and divine. */
 const ANCHOR: Anchor = {
@@ -21,52 +29,11 @@ const ANCHOR: Anchor = {
   ],
 };
 
-/** One currency, priced. */
-export interface Row {
-  path: string;
-  name: string;
-  image?: string;
-  group: string;
-  /** In the base currency. */
-  price: number;
-  /** Percent over the week, when there is a snapshot that old. */
-  change?: number;
-  /** One point per snapshot, oldest first, when there is history. */
-  trend: Array<{ epoch: number; price: number }>;
-}
-
-/** A flip with names and icons attached, so the card needs no lookup. */
-export interface FlipCard {
-  flip: Flip;
-  name: string;
-  image?: string;
-  /** The currency either side of the trade, for the two amounts. */
-  bought: { name: string; image?: string };
-  sold: { name: string; image?: string };
-}
-
-export interface MarketData {
-  league: string;
-  epoch: number;
-  /** Exalted per unit of the row's currency, keyed by path. */
-  prices: Map<string, PricePoint>;
-  rows: Row[];
-  flips: FlipCard[];
-  /** Groups that have enough priced rows to be a tab, most populated first. */
-  groups: string[];
-  /** Path of the base currency: the unit every price is in. */
-  base: { path: string; name: string; image?: string };
-  /** Exalted per divine, when this snapshot has priced one. */
-  divine?: number;
-}
-
-const NO_DESKTOP = "the economy needs the desktop app, it reads snapshots from disk";
-
 /** Ten minutes picks up a new snapshot soon after it appears. */
 const TTL_MS = 10 * 60_000;
 
-/** Units an item must trade in a snapshot before its change is quoted, not computed. */
-const TRADED = 500;
+/** Hours a browser asks for: one per hour for a day, then a week's worth is too many requests. */
+const WEB_HOURS = 24;
 
 interface Entry {
   at: number;
@@ -97,15 +64,17 @@ export function forgetMarket(league: string): void {
 /** Fetch the current hour instead of waiting for the TTL. */
 export async function refreshMarket(league: string): Promise<MarketData> {
   cache.delete(league);
-  if (!isTauri) throw new Error(NO_DESKTOP);
-  await invoke("economy_refresh");
+  if (isTauri) await invoke("economy_refresh");
   return loadMarket(league);
 }
 
 export function loadMarket(league: string): Promise<MarketData> {
   const known = fresh(league);
   if (known !== undefined) return known.loading;
-  const entry: Entry = { at: Date.now(), loading: fetchMarket(league) };
+  const entry: Entry = {
+    at: Date.now(),
+    loading: isTauri ? fetchDesktop(league) : fetchWeb(league),
+  };
   entry.loading = entry.loading.then(
     (value) => {
       entry.data = value;
@@ -121,96 +90,99 @@ export function loadMarket(league: string): Promise<MarketData> {
   return entry.loading;
 }
 
-async function fetchMarket(league: string): Promise<MarketData> {
-  if (!isTauri) throw new Error(NO_DESKTOP);
+/** Snapshots from disk, names from the items file, icons from the trade site. */
+async function fetchDesktop(league: string): Promise<MarketData> {
   let snapshots = await invoke<Snapshot[]>("economy_snapshots", { league });
   if (snapshots.length === 0) {
     // First launch: ask for a snapshot now rather than showing an empty screen.
     await invoke("economy_refresh");
     snapshots = await invoke<Snapshot[]>("economy_snapshots", { league });
   }
-  const newest = snapshots[0];
-  if (newest === undefined)
-    throw new Error("no snapshot yet, the feed publishes a few minutes after the hour");
-  const oldest = snapshots.at(-1) ?? newest;
-
   const [names, entries] = await Promise.all([
     invoke<Record<string, string>>("economy_names"),
     staticData(),
   ]);
-  const prices = resolvePrices(newest.markets, ANCHOR);
-  const week = oldest === newest ? undefined : resolvePrices(oldest.markets, ANCHOR);
+  return buildMarket(league, snapshots, ANCHOR, names, entries);
+}
 
-  // One point per snapshot, oldest first, with its epoch for the chart's x-axis.
-  const trend = new Map<string, Array<{ epoch: number; price: number }>>();
-  if (snapshots.length > 1) {
-    for (const snapshot of snapshots.toReversed()) {
-      for (const [path, point] of resolvePrices(snapshot.markets, ANCHOR)) {
-        const points = trend.get(path) ?? [];
-        points.push({ epoch: snapshot.epoch, price: point.price });
-        trend.set(path, points);
-      }
-    }
-  }
+/** The worker serves the feed as it came; parsing there would burn the free plan's CPU. */
+async function fetchWeb(league: string): Promise<MarketData> {
+  const [epochs, data] = await Promise.all([storedHours(), baked()]);
+  const feeds = await Promise.all(
+    epochs.slice(0, WEB_HOURS).map(async (epoch) => {
+      const res = await fetch(api(`/economy/${epoch}`));
+      if (!res.ok) throw new Error(`snapshot ${epoch}: HTTP ${res.status}`);
+      return reduceFeed(await res.json(), epoch);
+    }),
+  );
+  const mine = feeds
+    .map((snapshot) => ({ ...snapshot, markets: marketsOf(snapshot, league) }))
+    .filter((snapshot) => snapshot.markets.length > 0);
+  return buildMarket(league, mine, ANCHOR, data.names, data.entries);
+}
 
-  const byName = new Map<string, StaticEntry>();
-  for (const entry of entries) byName.set(entry.name.toLowerCase(), entry);
-  const describe = (path: string): { name: string; image?: string; group: string } => {
-    const name = names[path] ?? path.split("/").pop() ?? path;
-    const entry = byName.get(name.toLowerCase());
-    return {
-      name,
-      group: entry?.group ?? "Other",
-      ...(entry?.image === undefined ? {} : { image: entry.image }),
-    };
-  };
+/** Leagues the newest snapshot mentions, challenge league first. A browser cannot ask GGG. */
+export async function webLeagues(): Promise<string[]> {
+  const res = await fetch(api("/economy"));
+  if (!res.ok) return [];
+  const snapshot = reduceFeed(await res.json(), 0);
+  // The feed lists the challenge league first, and `keptLeague` relies on that.
+  return [...new Set(snapshot.leagues)];
+}
 
-  const rows: Row[] = [...prices]
-    .filter(([path]) => path !== ANCHOR.base)
-    .map(([path, point]) => {
-      const previous = week?.get(path);
-      // Under a few hundred units an hour one small trade moves the mean 100x: a +9000% mover
-      // nobody can act on.
-      const change =
-        previous === undefined ||
-        previous.price < 1 ||
-        point.price < 1 ||
-        previous.volume < TRADED ||
-        point.volume < TRADED
-          ? undefined
-          : changePercent(previous.price, point.price);
-      return {
-        path,
-        ...describe(path),
-        price: point.price,
-        ...(change === undefined ? {} : { change }),
-        trend: trend.get(path) ?? [],
+/** The hours the worker has stored, newest first. */
+async function storedHours(): Promise<number[]> {
+  const res = await fetch(api("/economy/hours"));
+  if (!res.ok) throw new Error(`hours: HTTP ${res.status}`);
+  return res.json();
+}
+
+/** Names, icons and groups, baked at build time because GGG sends no CORS headers. */
+interface Baked {
+  names: Record<string, string>;
+  entries: StaticEntry[];
+}
+
+let bakedCache: Promise<Baked> | undefined;
+
+function baked(): Promise<Baked> {
+  bakedCache ??= import("../web/data/economy.json").then(
+    (module) => {
+      const data = module.default as {
+        names: Record<string, string>;
+        groups: Array<{ id: string; entries: Array<{ id: string; text: string; image?: string }> }>;
       };
-    })
-    // Dearest first: that is the order a player reads a price list in.
-    .sort((a, b) => b.price - a.price);
+      const entries = data.groups.flatMap((group) =>
+        group.entries.map((entry) => ({
+          id: entry.id,
+          name: entry.text,
+          group: group.id,
+          ...(entry.image === undefined ? {} : { image: `${ASSETS}${entry.image}` }),
+        })),
+      );
+      return { names: data.names, entries };
+    },
+    (error: unknown) => {
+      bakedCache = undefined;
+      throw error;
+    },
+  );
+  return bakedCache;
+}
 
-  const counts = new Map<string, number>();
-  for (const row of rows) counts.set(row.group, (counts.get(row.group) ?? 0) + 1);
-  const groups = [...counts]
-    .filter(([, count]) => count >= 5)
-    .toSorted((a, b) => b[1] - a[1])
-    .slice(0, 6)
-    .map(([group]) => group);
+/** 855 KB, changes on patch. Also the only source of icons. Imported here, not at the top, so a
+ *  browser never downloads the trade client. */
+let staticCache: Promise<StaticEntry[]> | undefined;
 
-  const divine = rows.find((row) => row.name === "Divine Orb")?.price;
-
-  return {
-    league,
-    epoch: newest.epoch,
-    prices,
-    rows,
-    ...(divine === undefined ? {} : { divine }),
-    // Every flip, not the top few: the screen's filter must be able to reach any currency.
-    flips: decorate(flips(newest.markets, ANCHOR, { limit: Infinity }), describe),
-    groups,
-    base: { path: ANCHOR.base, ...describe(ANCHOR.base) },
-  };
+function staticData(): Promise<StaticEntry[]> {
+  // A failed load is forgotten, so a later visit retries instead of reusing the rejection.
+  staticCache ??= import("./trade")
+    .then((module) => module.client.staticEntries())
+    .catch((error: unknown) => {
+      staticCache = undefined;
+      throw error;
+    });
+  return staticCache;
 }
 
 /** A card matches when any of its three currency names contains the typed text. */
@@ -220,34 +192,6 @@ export function flipMatches(row: FlipCard, query: string): boolean {
   return [row.name, row.bought.name, row.sold.name].some((name) =>
     name.toLowerCase().includes(needle),
   );
-}
-
-/** Attach names and icons: a flip only carries currency paths. */
-function decorate(
-  rows: readonly Flip[],
-  describe: (path: string) => { name: string; image?: string; group: string },
-): FlipCard[] {
-  return rows.map((flip) => {
-    const self = describe(flip.path);
-    return {
-      flip,
-      name: self.name,
-      bought: describe(flip.buy.currency),
-      sold: describe(flip.sell.currency),
-      ...(self.image === undefined ? {} : { image: self.image }),
-    };
-  });
-}
-
-/** 855 KB, changes on patch. Also the only source of icons. */
-let staticCache: Promise<StaticEntry[]> | undefined;
-
-function staticData(): Promise<StaticEntry[]> {
-  staticCache ??= client.staticEntries().catch((error: unknown) => {
-    staticCache = undefined;
-    throw error;
-  });
-  return staticCache;
 }
 
 /** Currencies a listing may be priced in besides the unit everything is read in. Vaal and annul

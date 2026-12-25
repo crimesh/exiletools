@@ -1,0 +1,30 @@
+--- a/src/lstrlib.c
++++ b/src/lstrlib.c
+@@ -685,9 +685,10 @@
+     else {
+       i++;  /* skip ESC */
+       if (!isdigit(uchar(news[i]))) {
+-        if (news[i] != L_ESC)
+-          luaL_error(ms->L, "invalid use of " LUA_QL("%c")
+-                           " in replacement string", L_ESC);
++          // COMPATIBILITY: Lua 5.1
++//        if (news[i] != L_ESC)
++//          luaL_error(ms->L, "invalid use of " LUA_QL("%c")
++//                           " in replacement string", L_ESC);
+         luaL_addchar(b, news[i]);
+       }
+       else if (news[i] == '0')
+@@ -917,9 +918,10 @@
+         case 'd': case 'i': {
+           lua_Number n = luaL_checknumber(L, arg);
+           LUA_INTFRM_T ni = (LUA_INTFRM_T)n;
+-          lua_Number diff = n - (lua_Number)ni;
+-          luaL_argcheck(L, -1 < diff && diff < 1, arg,
+-                        "not a number in proper range");
++          // COMPATIBILITY: Lua 5.1
++//          lua_Number diff = n - (lua_Number)ni;
++//          luaL_argcheck(L, -1 < diff && diff < 1, arg,
++//                        "not a number in proper range");
+           addlenmod(form, LUA_INTFRMLEN);
+           nb = sprintf(buff, form, ni);
+           break;

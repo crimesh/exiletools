@@ -8,15 +8,22 @@
     "dev:pre": "vp dev",
     "build": "tauri build",
     "build:pre": "node scripts/tree.js && node scripts/engine.js && vp build",
+    "build:web": "node scripts/tree.js && bash scripts/lua.sh && node scripts/wasm.js && node scripts/economy.js && vp build",
+    "web:dev": "pnpm dlx wrangler dev --cwd worker",
+    "preweb:dev": "pnpm build:web",
+    "web:deploy": "pnpm dlx wrangler deploy --cwd worker",
+    "preweb:deploy": "pnpm build:web",
     "test": "vp test",
     "fmt": "vp fmt",
     "lint": "vp lint",
     "check": "vp check",
     "pob": "bash scripts/pob.sh",
+    "lua": "bash scripts/lua.sh",
     "tree": "node scripts/tree.js",
     "engine": "node scripts/engine.js",
     "weights": "node scripts/weights.js",
-    "windows": "bash scripts/windows.sh"
+    "windows": "bash scripts/windows.sh",
+    "economy": "node scripts/economy.js"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.13.0",
@@ -28,6 +35,7 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260702.1",
     "@napi-rs/image": "^1.16.1",
     "@tauri-apps/cli": "^2.13.0",
     "@types/node": "^26.6.11",

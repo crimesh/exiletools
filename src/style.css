@@ -189,6 +189,17 @@ img {
   flex-direction: column;
   gap: var(--space-3);
 }
+/* The one link out of the browser build: quiet like the rail's own labels, underlined only on hover. */
+.rail-link {
+  padding: 0 var(--space-3);
+  color: var(--muted);
+  font-size: var(--t-sm);
+  text-decoration: none;
+}
+.rail-link:hover {
+  color: var(--accent-2);
+  text-decoration: underline;
+}
 .league {
   display: flex;
   flex-direction: column;

@@ -6,9 +6,11 @@ dist/
 
 vendor/
 src/core/pob/test/parity/builds/
+src/web/pob/
 public/tree/
 src-tauri/gen/
 src-tauri/resources/
+worker/.wrangler/
 
 .vitest/
 .venv/

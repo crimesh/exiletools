@@ -1,8 +1,7 @@
-import { StrictMode } from "react";
+import { StrictMode, useEffect, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
-import { App } from "./App";
 import { Boundary } from "./Boundary";
-import { Overlay } from "./features/price-check/Overlay";
+import { isTauri } from "./lib/env";
 import "./style.css";
 
 const container = document.getElementById("root");
@@ -12,8 +11,25 @@ if (!container) throw new Error("#root missing");
 const overlay = new URLSearchParams(window.location.search).has("overlay");
 if (overlay) document.body.classList.add("is-overlay");
 
+/** One root per host, each imported where it is used: the trade client must not sit in a chunk a
+ *  browser downloads, because it cannot call GGG from there anyway. */
+const load: () => Promise<ReactNode> = isTauri
+  ? () =>
+      overlay
+        ? import("./features/price-check/Overlay").then((module) => <module.Overlay />)
+        : import("./App").then((module) => <module.App />)
+  : () => import("./web/WebApp").then((module) => <module.WebApp />);
+
+function Lazy() {
+  const [app, setApp] = useState<ReactNode>();
+  useEffect(() => {
+    void load().then(setApp);
+  }, []);
+  return <Boundary>{app}</Boundary>;
+}
+
 createRoot(container).render(
   <StrictMode>
-    <Boundary>{overlay ? <Overlay /> : <App />}</Boundary>
+    <Lazy />
   </StrictMode>,
 );

@@ -1,4 +1,4 @@
-import { appFetch } from "./env";
+import { appFetch, isTauri } from "./env";
 
 /**
  * Every site Path of Building imports from, `vendor/pob/src/Modules/BuildSiteTools.lua`: a link
@@ -37,6 +37,8 @@ export async function importText(text: string): Promise<string> {
     }
     return text;
   }
+  // Every site here answers without an allow-origin header, so only the desktop can read one.
+  if (!isTauri) throw new Error("a browser cannot open that link, paste the build code instead");
   const response = await appFetch(url);
   if (!response.ok) {
     const host = new URL(url).hostname;
@@ -47,6 +49,7 @@ export async function importText(text: string): Promise<string> {
 
 /** pobb.in takes the code as the POST body and answers with the id, no API key (its postUrl). */
 export async function shareBuild(code: string): Promise<string> {
+  if (!isTauri) throw new Error("a browser cannot upload to pobb.in, copy the code instead");
   const response = await appFetch("https://pobb.in/pob/", {
     method: "POST",
     headers: { "Content-Type": "text/plain" },
@@ -61,4 +64,29 @@ export async function shareBuild(code: string): Promise<string> {
   const check = await appFetch(`${link}/xml`);
   if (!check.ok) throw new Error(`pobb.in accepted the upload but serves no build at ${link}`);
   return link;
+}
+
+/** `?b=` is a whole PoB code, so a build travels as a URL without any server of ours. */
+const SHARED = "b";
+
+/** The code a `?b=` link carries, or undefined when the page was opened normally. */
+export function sharedCode(): string | undefined {
+  const code = new URLSearchParams(window.location.search).get(SHARED);
+  return code === null || code === "" ? undefined : code;
+}
+
+/** Drop it from the address bar after the import, so a reload keeps what the user then edits. */
+export function forgetShared(): void {
+  const url = new URL(window.location.href);
+  if (!url.searchParams.has(SHARED)) return;
+  url.searchParams.delete(SHARED);
+  window.history.replaceState(null, "", url);
+}
+
+/** The link that would hand this code to someone else. */
+export function sharedLink(code: string): string {
+  const url = new URL(window.location.href);
+  url.search = "";
+  url.searchParams.set(SHARED, code);
+  return url.toString();
 }

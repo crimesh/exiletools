@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { moveItem, railOrder, RAIL_IDS } from "../src/lib/rail";
+import { ICONS, LABELS, moveItem, railOrder, RAIL_IDS, TITLES } from "../src/lib/rail";
 
 describe("railOrder", () => {
   it("shows the default order when nothing is saved", () => {
@@ -53,6 +53,20 @@ describe("railOrder", () => {
   it("never shows one twice", () => {
     expect(railOrder(["price", "price", "flips"])).toHaveLength(RAIL_IDS.length);
   });
+
+  it("narrows a browser's rail to what a browser can run", () => {
+    expect(railOrder([], true)).toEqual(["waystone", "craft", "planner", "economy", "flips"]);
+  });
+
+  it("drops a desktop-only screen from a browser's saved order", () => {
+    expect(railOrder(["session", "price", "flips"], true)).toEqual([
+      "flips",
+      "waystone",
+      "craft",
+      "planner",
+      "economy",
+    ]);
+  });
 });
 
 describe("moveItem", () => {
@@ -68,5 +82,15 @@ describe("moveItem", () => {
   it("is a no-op onto itself, and keeps the list when it does nothing", () => {
     const order = railOrder([]);
     expect(moveItem(order, "flips", "flips")).toEqual(order);
+  });
+});
+
+describe("screen records", () => {
+  it("names every screen the rail can show, plus settings", () => {
+    for (const id of [...RAIL_IDS, "settings"] as const) {
+      expect(ICONS[id]).toMatch(/^M/);
+      expect(LABELS[id]).not.toBe("");
+      expect(TITLES[id]).not.toBe("");
+    }
   });
 });

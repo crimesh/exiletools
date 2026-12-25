@@ -51,7 +51,7 @@ function loadImage(src: string): Promise<HTMLImageElement | undefined> {
  *  and rebuilt ~116 images. One promise, one decode, shared for the session. */
 let cached: Promise<TreeArt | undefined> | undefined;
 
-export function loadTreeArt(base = "/tree/"): Promise<TreeArt | undefined> {
+export function loadTreeArt(base = "./tree/"): Promise<TreeArt | undefined> {
   cached ??= readTreeArt(base);
   return cached;
 }

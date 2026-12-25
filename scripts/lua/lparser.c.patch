@@ -1,0 +1,50 @@
+--- a/src/lparser.c
++++ b/src/lparser.c
+@@ -1474,6 +1474,38 @@
+   body(ls, &b, ismethod, line);
+   luaK_storevar(ls->fs, &v, &b);
+   luaK_fixline(ls->fs, line);  /* definition `happens' in the first line */
++}
++
++
++/* LuaJIT compound assignments, restricted to the operators supported by
++** this runtime.  As in LuaJIT, the operator and '=' must be adjacent,
++** there is only one assignment target, and '^=' is not supported.
++*/
++static int compoundstat (LexState *ls, expdesc *v) {
++  FuncState *fs = ls->fs;
++  expdesc target, rhs;
++  BinOpr op = getbinopr(ls->t.token);
++  int line = ls->linenumber;
++  if (!vkisvar(v->k) || op > OPR_CONCAT || op == OPR_POW)
++    return 0;
++  check_condition(ls, ls->current == '=', "'=' expected");
++  luaX_next(ls);  /* skip operator */
++  checknext(ls, '=');
++  target = *v;
++  if (v->k == VINDEXED) {
++    int freereg = fs->freereg;
++    luaK_dischargevars(fs, v);
++    /* The read normally frees its base/key registers. Keep them alive
++    ** until the store, so a RHS expression cannot reuse them.
++    */
++    fs->freereg = freereg;
++  }
++  if (op == OPR_CONCAT) luaK_exp2nextreg(fs, v);
++  else luaK_exp2anyreg(fs, v);
++  expr(ls, &rhs);
++  luaK_posfix(fs, op, v, &rhs, line);
++  luaK_storevar(fs, &target, v);
++  return 1;
+ }
+ 
+ 
+@@ -1486,7 +1518,7 @@
+     v.prev = NULL;
+     assignment(ls, &v, 1);
+   }
+-  else {  /* stat -> func */
++  else if (!compoundstat(ls, &v.v)) {  /* stat -> func */
+     check_condition(ls, v.v.k == VCALL, "syntax error");
+     SETARG_C(getcode(fs, &v.v), 1);  /* call statement uses no results */
+   }

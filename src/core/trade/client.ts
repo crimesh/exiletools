@@ -6,6 +6,7 @@ import type { Limiter, WindowState } from "./ratelimit";
 import type { StatIndex, TradeStat } from "./stats";
 import { buildStatIndex, parseStatsPayload } from "./stats";
 import type { TradeQuery } from "./query";
+import type { StaticEntry } from "../data/market";
 import type { ExchangeOffer } from "./exchange";
 import { parseExchange } from "./exchange";
 import {
@@ -50,15 +51,6 @@ export interface ClientOptions {
   exchangeLimiter?: Limiter;
   userAgent?: string;
   fetchImpl?: typeof globalThis.fetch;
-}
-
-/** One entry of trade2's static data: a tradeable item, grouped by kind. */
-export interface StaticEntry {
-  id: string;
-  name: string;
-  image?: string;
-  /** The group it came from: `Currency`, `Runes`, `Fragments`, … */
-  group: string;
 }
 
 export interface Listing {

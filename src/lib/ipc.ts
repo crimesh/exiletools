@@ -14,13 +14,12 @@ import type {
 } from "../../src/core/pob/types";
 import { isTauri } from "./env";
 
-/** Tauri engine commands. A browser has no engine, so these throw a message, not an invoke
- *  error. Reply shapes come from `core/pob/types`, the contract Lua speaks. */
+/** Reply shapes are the contract in `core/pob/types`, whichever host answers. */
 
-const NO_ENGINE = "the planner needs the desktop app";
+/** Imported lazily, so a desktop bundle never carries the wasm loader. */
+const web = () => import("../web/engine").then((module) => module.engine);
 
 async function call<T>(command: string, args?: Record<string, unknown>): Promise<T> {
-  if (!isTauri) throw new Error(NO_ENGINE);
   try {
     return await invoke<T>(command, args);
   } catch (error) {
@@ -29,7 +28,7 @@ async function call<T>(command: string, args?: Record<string, unknown>): Promise
   }
 }
 
-export const engine = {
+const desktop = {
   ping: () => call<{ pong: boolean; version?: string }>("engine_ping"),
   importBuild: (code: string) => call<ImportResult>("engine_import", { code }),
   setItem: (text: string, slot?: string) =>
@@ -39,9 +38,12 @@ export const engine = {
   items: () => call<ItemsData>("engine_items"),
   stats: () => call<{ stats: EngineStats }>("engine_stats"),
   buildCode: () => call<string>("engine_build_code"),
-  /** Writes the game's own .build file for the sets on screen, and returns where it landed. */
+  /** The game's own .build file; `json` is only set by the browser, which has no folder to write. */
   buildExport: (name?: string) =>
-    call<{ path: string }>("engine_build_export", name === undefined ? {} : { name }),
+    call<{ json?: string; path: string }>(
+      "engine_build_export",
+      name === undefined ? {} : { name },
+    ),
   tree: () => call<TreeData>("engine_tree"),
   allocNode: (id: number) => call<TreeAllocResult>("engine_alloc_node", { id }),
   deallocNode: (id: number) => call<TreeAllocResult>("engine_dealloc_node", { id }),
@@ -83,3 +85,17 @@ export const engine = {
   renameSkillGroup: (index: number, label: string) =>
     call<SkillsData>("engine_rename_skill_group", { index, label }),
 };
+
+export type Engine = typeof desktop;
+
+type Call = (...args: unknown[]) => unknown;
+
+/** A browser has no `invoke`, so the same names resolve against the wasm worker instead. */
+const browser = new Proxy({} as Engine, {
+  get:
+    (_target, name: string) =>
+    (...args: unknown[]) =>
+      web().then((module) => (module[name as keyof Engine] as Call)(...args)),
+});
+
+export const engine: Engine = isTauri ? desktop : browser;

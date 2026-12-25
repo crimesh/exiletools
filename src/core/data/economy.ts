@@ -282,3 +282,47 @@ export function marketsOf(snapshot: Snapshot, league: string): Market[] {
   const index = snapshot.leagues.indexOf(league);
   return index < 0 ? [] : snapshot.markets.filter((market) => market.league === index);
 }
+
+/** One market as the feed writes it: a pair, plus one entry per side in each map. */
+interface RawMarket {
+  league: string;
+  market_pair: [string, string];
+  volume_traded?: Record<string, number>;
+  lowest_stock?: Record<string, number>;
+  lowest_ratio?: Record<string, number>;
+  highest_ratio?: Record<string, number>;
+}
+
+/**
+ * The feed's document reduced to what a price needs. The worker serves the feed as it comes and
+ * both hosts reduce it here, so a browser and the desktop agree to the last digit.
+ */
+export function reduceFeed(raw: { markets?: RawMarket[] }, epoch: number): Snapshot {
+  const leagues: string[] = [];
+  const markets: Market[] = [];
+  for (const market of raw.markets ?? []) {
+    const [a, b] = market.market_pair;
+    if (a === undefined || b === undefined) continue;
+    let league = leagues.indexOf(market.league);
+    if (league < 0) {
+      leagues.push(market.league);
+      league = leagues.length - 1;
+    }
+    // A side the feed left out traded nothing, and zero is how the rest of the code reads that.
+    const at = (map: Record<string, number> | undefined, key: string): number => map?.[key] ?? 0;
+    markets.push({
+      league,
+      a,
+      b,
+      va: at(market.volume_traded, a),
+      vb: at(market.volume_traded, b),
+      la: at(market.lowest_ratio, a),
+      lb: at(market.lowest_ratio, b),
+      ha: at(market.highest_ratio, a),
+      hb: at(market.highest_ratio, b),
+      sa: at(market.lowest_stock, a),
+      sb: at(market.lowest_stock, b),
+    });
+  }
+  return { epoch, leagues, markets };
+}

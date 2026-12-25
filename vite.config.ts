@@ -3,6 +3,8 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
+  // Relative, so the same dist runs from a subpath, a file server or Tauri's own root.
+  base: "./",
   // Tauri expects a fixed port and no HMR client on the Rust side.
   clearScreen: false,
   server: { port: 1420, strictPort: true },

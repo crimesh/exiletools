@@ -68,13 +68,21 @@ export function nextScreen<T>(order: readonly T[], current: T): T {
 }
 
 /** What the cheat sheet prints, built from the same numbers the handler matches, so it cannot
- *  drift. `screens` is how many the rail has. */
-export function shortcutSheet(screens: number): ReadonlyArray<{ keys: string; action: string }> {
+ *  drift. `screens` is how many the rail has; `price` is whether the host has the price check,
+ *  whose two keys mean nothing without it. */
+export function shortcutSheet(
+  screens: number,
+  price = true,
+): ReadonlyArray<{ keys: string; action: string }> {
   return [
     { keys: `ctrl+1 … ctrl+${screens}`, action: "rail screen" },
     { keys: NEXT_SCREEN, action: "next screen" },
-    { keys: "ctrl+enter", action: "price pasted item" },
-    { keys: "/", action: "paste box" },
+    ...(price
+      ? [
+          { keys: "ctrl+enter", action: "price pasted item" },
+          { keys: "/", action: "paste box" },
+        ]
+      : []),
     { keys: "?", action: "keys" },
     { keys: "escape", action: "close" },
   ];

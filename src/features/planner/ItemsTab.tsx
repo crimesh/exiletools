@@ -1,9 +1,16 @@
 import { useEffect, useState } from "react";
 import type { EngineStats as Sheet, GearSlot, JewelSocket } from "../../../src/core/pob/types";
 import { ConfirmButton } from "../../components/ConfirmButton";
-import { importText, shareBuild, sourceUrl } from "../../lib/buildsites";
+import {
+  forgetShared,
+  importText,
+  shareBuild,
+  sharedCode,
+  sharedLink,
+  sourceUrl,
+} from "../../lib/buildsites";
 import { engine } from "../../lib/ipc";
-import { copyText, openExternal } from "../../lib/env";
+import { copyText, download, isTauri, openExternal } from "../../lib/env";
 import { saveLiveBuild, usePlannerItem, useSavedBuild } from "../../store/planner";
 import { StatSheet } from "./StatSheet";
 
@@ -54,15 +61,19 @@ export function ItemsTab() {
         const data = await engine.items();
         if (cancelled) return;
         // Every launch starts on an empty build, so the last one is restored here. Stored code,
-        // not the link: restoring must not need pobb.in.
-        const restored = stored ? await engine.importBuild(stored.code) : undefined;
+        // not the link: restoring must not need pobb.in. A `?b=` link wins, it is what was shared.
+        const shared = sharedCode();
+        const restore = shared ?? stored?.code;
+        const restored = restore === undefined ? undefined : await engine.importBuild(restore);
         if (cancelled) return;
         if (restored) {
           setStats(restored.stats);
           setMeta({ level: restored.level, className: restored.className });
           setSlots(restored.slots);
           setJewels(restored.jewels ?? []);
-          setCode(stored?.link ?? stored?.code ?? "");
+          setCode(shared ?? stored?.link ?? stored?.code ?? "");
+          // A shared link is read once: reloading must not undo an edit with it.
+          if (shared !== undefined) forgetShared();
         } else {
           setSlots(data.slots);
           setJewels(data.jewels ?? []);
@@ -128,18 +139,28 @@ export function ItemsTab() {
       await copyText(code);
     });
 
-  // Uploads to pobb.in and opens the link, which is how a build gets shared without PoB.
+  // Uploads to pobb.in and opens the link, which is how a build gets shared without PoB. A
+  // browser cannot upload, so there it copies a link that carries the code itself.
   const share = () =>
     withBusy(async () => {
-      await openExternal(await shareBuild(await engine.buildCode()));
+      const code = await engine.buildCode();
+      if (isTauri) await openExternal(await shareBuild(code));
+      else await copyText(sharedLink(code));
     });
 
   // The game's own .build file. The engine names it after the build, so a second export
-  // overwrites it, as PoB's does.
+  // overwrites it, as PoB's does. A browser has no folder, so the file is downloaded instead.
   const [exported, setExported] = useState<string | undefined>();
   const exportBuild = () =>
     withBusy(async () => {
-      setExported((await engine.buildExport()).path);
+      const { json, path } = await engine.buildExport();
+      if (json === undefined) {
+        setExported(path);
+        return;
+      }
+      const name = path.split(/[/\\]/).pop() ?? "build.build";
+      download(name, json);
+      setExported(name);
     });
 
   // Item text goes back in, slot pinned so a changed base does not move the item.
@@ -208,7 +229,11 @@ export function ItemsTab() {
           <button
             onClick={() => void share()}
             disabled={busy || stats === undefined}
-            title="upload this build to pobb.in and open the link"
+            title={
+              isTauri
+                ? "upload this build to pobb.in and open the link"
+                : "copy a link that carries this build"
+            }
           >
             share
           </button>

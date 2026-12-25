@@ -228,7 +228,7 @@ export class EngineSupervisor {
 
   /** Import a PoB code or raw build XML, returns the recalculated stats. */
   async importBuild(codeOrXml: string): Promise<ImportResult> {
-    const xml = looksLikeXml(codeOrXml) ? codeOrXml : decodePobCode(codeOrXml);
+    const xml = looksLikeXml(codeOrXml) ? codeOrXml : await decodePobCode(codeOrXml);
     return this.send("import", { code: xml });
   }
 
@@ -371,7 +371,7 @@ export class EngineSupervisor {
   /** Current build as a shareable PoB code. */
   async buildCode(): Promise<string> {
     const result = await this.send<{ xml: string }>("code");
-    return encodePobCode(result.xml);
+    return await encodePobCode(result.xml);
   }
 
   /** The game's `.build` file for the sets on screen, plus where PoB puts it. */

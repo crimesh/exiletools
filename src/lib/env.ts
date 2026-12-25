@@ -18,3 +18,14 @@ export const copyText = async (text: string): Promise<void> => {
   if (isTauri) await writeText(text);
   else await navigator.clipboard.writeText(text);
 };
+
+/** A browser cannot pick a folder, so a file it makes is handed to the download shelf. */
+export const download = (name: string, body: string, type = "application/json"): void => {
+  const url = URL.createObjectURL(new Blob([body], { type }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = name;
+  link.click();
+  // Revoked on the next tick: the click has to read it first.
+  setTimeout(() => URL.revokeObjectURL(url), 0);
+};

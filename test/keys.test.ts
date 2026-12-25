@@ -95,4 +95,13 @@ describe("shortcutSheet", () => {
       "escape",
     ]);
   });
+
+  it("drops the price keys on a host without a price check", () => {
+    expect(shortcutSheet(5, false).map((row) => row.keys)).toEqual([
+      "ctrl+1 … ctrl+5",
+      NEXT_SCREEN,
+      "?",
+      "escape",
+    ]);
+  });
 });

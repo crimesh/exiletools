@@ -1,0 +1,18 @@
+name = "exiletools"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+routes = [{ pattern = "exiletools.crimesh.xyz", custom_domain = true }]
+
+# Relative to this file: `dist/` rides along so one deploy serves the page and /economy from one
+# origin, which is what lets the page's VITE_API stay empty. Needs `pnpm build:web` first.
+[assets]
+directory = "../dist"
+
+[[kv_namespaces]]
+binding = "SNAPSHOTS"
+id = "efed1027e5e3493d8ef745ba005053fe"
+
+# The feed publishes every hour a few minutes late.
+[triggers]
+crons = ["5 * * * *"]

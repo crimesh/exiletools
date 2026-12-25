@@ -40,6 +40,9 @@ jobs:
         if: github.ref_type == 'tag'
         run: node -e 'const t=process.env.GITHUB_REF_NAME.slice(1);for(const f of ["package.json","src-tauri/tauri.conf.json"]){const g=require("./"+f).version;if(g!==t)throw new Error(`${f} says ${g}, tag says ${t}`)}'
       - run: pnpm check
+      # The Worker has its own tsconfig: no DOM, Cloudflare's types instead, so the root
+      # `check` does not cover it and a browser global there would go unnoticed.
+      - run: pnpm check worker/src
       - run: pnpm test
 
   build:

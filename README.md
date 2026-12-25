@@ -44,6 +44,10 @@ pnpm dev
 pnpm build
 ```
 
+`pnpm build:web` builds a browser version instead: the same UI without the desktop-only screens, with
+Path of Building compiled to WebAssembly (needs `emcc`). `pnpm web:dev` serves it plus its price
+API locally, `pnpm web:deploy` deploys both to Cloudflare on one origin.
+
 ## Licence
 
 This project is licensed under the MIT license.

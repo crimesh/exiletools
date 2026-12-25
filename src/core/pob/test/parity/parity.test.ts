@@ -144,7 +144,7 @@ describe.skipIf(!available)("parity with Path of Building on real builds", () =>
     // PoB's own writer here is the stricter check. The budgets below read what it collects.
     for (const build of corpus) {
       await engine.importBuild(build.xml);
-      const resaved = playerStats(decodePobCode(await engine.buildCode()));
+      const resaved = playerStats(await decodePobCode(await engine.buildCode()));
       expect(resaved.size, `PoB wrote no PlayerStat block for ${build.name}`).toBeGreaterThan(90);
       const stats = await engine.statsFor([
         ...new Set([...resaved.keys(), ...build.expected.keys()]),
