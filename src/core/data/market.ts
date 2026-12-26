@@ -3,6 +3,7 @@
  * and the browser from the worker, and both call this, so the screens show the same numbers.
  */
 
+import { lineageIcon } from "./lineage";
 import {
   changePercent,
   flips,
@@ -23,8 +24,12 @@ export interface Row {
   price: number;
   /** Percent over the week, when there is a snapshot that old. */
   change?: number;
+  /** Units traded in the newest snapshot. */
+  volume: number;
+  /** Units resting on the market in the newest snapshot. */
+  stock: number;
   /** One point per snapshot, oldest first, when there is history. */
-  trend: Array<{ epoch: number; price: number }>;
+  trend: Array<{ epoch: number; price: number; volume: number }>;
 }
 
 /** A flip with names and icons attached, so the card needs no lookup. */
@@ -42,6 +47,10 @@ export interface MarketData {
   epoch: number;
   /** Exalted per unit of the row's currency, keyed by path. */
   prices: Map<string, PricePoint>;
+  /** Units traded across every market in the newest snapshot. */
+  volume: number;
+  /** Units resting on the market across every market in the newest snapshot. */
+  stock: number;
   rows: Row[];
   flips: FlipCard[];
   /** Groups that have enough priced rows to be a tab, most populated first. */
@@ -61,8 +70,15 @@ export interface StaticEntry {
   group: string;
 }
 
+/** The static listing lags a patch; the metadata path still says what an item is. */
+function groupOf(path: string): string {
+  const folder = path.split("/").at(-2);
+  if (folder === "Gems" || folder === "Gem") return "LineageSupportGems";
+  return folder ?? "Other";
+}
+
 /** Units an item must trade in a snapshot before its change is quoted, not computed. */
-const TRADED = 500;
+export const TRADED = 500;
 
 /** The newest snapshot plus the oldest one for the week change. `snapshots` is newest first on
  *  both hosts. */
@@ -87,7 +103,7 @@ export function buildMarket(
     for (const snapshot of snapshots.toReversed()) {
       for (const [path, point] of resolvePrices(snapshot.markets, anchor)) {
         const points = trend.get(path) ?? [];
-        points.push({ epoch: snapshot.epoch, price: point.price });
+        points.push({ epoch: snapshot.epoch, price: point.price, volume: point.volume });
         trend.set(path, points);
       }
     }
@@ -98,10 +114,11 @@ export function buildMarket(
   const describe = (path: string): { name: string; image?: string; group: string } => {
     const name = names[path] ?? path.split("/").pop() ?? path;
     const entry = byName.get(name.toLowerCase());
+    const icon = entry?.image ?? lineageIcon(name);
     return {
       name,
-      group: entry?.group ?? "Other",
-      ...(entry?.image === undefined ? {} : { image: entry.image }),
+      group: entry?.group ?? groupOf(path),
+      ...(icon === undefined ? {} : { image: icon }),
     };
   };
 
@@ -123,6 +140,8 @@ export function buildMarket(
         path,
         ...describe(path),
         price: point.price,
+        volume: point.volume,
+        stock: point.stock,
         ...(change === undefined ? {} : { change }),
         trend: trend.get(path) ?? [],
       };
@@ -156,6 +175,9 @@ export function buildMarket(
     league,
     epoch: newest.epoch,
     prices,
+    // Priced in the base currency, so a sum across currencies means something.
+    volume: rows.reduce((sum, row) => sum + row.volume * row.price, 0),
+    stock: rows.reduce((sum, row) => sum + row.stock * row.price, 0),
     rows,
     ...(divine === undefined ? {} : { divine }),
     flips: cards,

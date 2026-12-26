@@ -189,16 +189,19 @@ img {
   flex-direction: column;
   gap: var(--space-3);
 }
-/* The one link out of the browser build: quiet like the rail's own labels, underlined only on hover. */
+/* The one link out of the browser build: quiet like the rail's own labels, accent on hover. */
 .rail-link {
-  padding: 0 var(--space-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
   color: var(--muted);
-  font-size: var(--t-sm);
   text-decoration: none;
 }
 .rail-link:hover {
   color: var(--accent-2);
-  text-decoration: underline;
 }
 .league {
   display: flex;
@@ -677,7 +680,6 @@ tr.listing-detail > td {
   padding: 0 var(--space-4) var(--space-4);
   border-bottom: 1px solid var(--line);
 }
-/* Not `.detail`, the economy screen owns that name. */
 .item-detail {
   /* Matches the rarity border on the row above. */
   margin-left: calc(var(--space-4) + 2px);
@@ -934,6 +936,20 @@ table.diff td.dim {
   font-size: var(--t-sm);
   color: var(--dim);
 }
+.pricerow .trend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+.pricerow .trend .change {
+  flex: 0 0 auto;
+  min-width: 60px;
+  text-align: right;
+  white-space: nowrap;
+  font-size: var(--t-sm);
+  line-height: 1;
+}
 .pricerow .value {
   text-align: right;
   font-variant-numeric: tabular-nums;
@@ -981,18 +997,34 @@ table.diff td.dim {
   height: 28px;
 }
 
-.detail {
+/* Opens under its row, across the price list, so the chart gets the full width. */
+.inline-detail {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-3);
-  align-items: start;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-3) var(--space-4);
+  border-top: 1px solid var(--line);
+  background: #ffffff04;
 }
-.detail.open {
-  grid-template-columns: minmax(0, 1fr) 300px;
+.inline-detail .card-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
 }
-.detail aside.card {
-  position: sticky;
-  top: 0;
+.inline-detail .card-head h2 {
+  font-size: var(--t-md);
+  font-weight: 500;
+  margin: 0;
+}
+.inline-detail .chart-wrap {
+  margin-top: var(--space-1);
+}
+.range-pills {
+  margin-top: var(--space-2);
+}
+.economy-summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
 }
 .chart-wrap {
   margin-top: var(--space-3);
@@ -1019,12 +1051,23 @@ table.diff td.dim {
 }
 .chart .area {
   stroke: none;
-  opacity: 0.12;
+}
+.chart .dot {
+  stroke: var(--panel);
+  stroke-width: 1.5;
 }
 .chart .crosshair {
   stroke: var(--line-2);
   stroke-width: 1;
   stroke-dasharray: 3 3;
+}
+.chart .ref {
+  stroke: var(--line-2);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+.chart .bar {
+  opacity: 0.3;
 }
 .chart .axis {
   fill: var(--dim);
@@ -2600,10 +2643,24 @@ table.craft-table tr.total td:first-child {
     flex-direction: row;
     align-items: center;
   }
+  .rail-link {
+    align-self: center;
+    flex: 0 0 auto;
+  }
   .main {
     padding: var(--space-4) var(--space-3) var(--space-5);
   }
-  .detail.open,
+  /* A phone row keeps the percent; the sparkline is only in the opened chart. */
+  .pricerow .trend .spark {
+    display: none;
+  }
+  /* The row has no slack: the percent sits against the price so the name keeps its room. */
+  .pricerow-main {
+    gap: var(--space-2);
+  }
+  .pricerow .trend .change {
+    min-width: 0;
+  }
   .tree-body {
     grid-template-columns: minmax(0, 1fr);
   }

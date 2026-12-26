@@ -4,11 +4,11 @@ export type Screen = (typeof RAIL_IDS)[number] | "settings";
 /** The screens the rail lists, in their default order. Settings sits at the foot, not here. */
 export const RAIL_IDS = [
   "price",
-  "waystone",
-  "craft",
-  "planner",
   "economy",
   "flips",
+  "craft",
+  "waystone",
+  "planner",
   "session",
   "history",
 ] as const;
@@ -17,7 +17,7 @@ export type RailId = (typeof RAIL_IDS)[number];
 
 /** What a browser can run: the worker serves prices, so economy and flips come along; trade search
  *  and the client log still need a native process. */
-const WEB: readonly RailId[] = ["waystone", "craft", "planner", "economy", "flips"];
+const WEB: readonly RailId[] = ["economy", "flips", "craft", "waystone", "planner"];
 
 /** Saved order: unknown ids dropped, new screens appended, so an old list cannot hide one.
  *  `web` narrows the list to what the host can actually do. */

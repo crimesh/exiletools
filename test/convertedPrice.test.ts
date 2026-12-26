@@ -6,6 +6,8 @@ function market(prices: Record<string, number>): MarketData {
   return {
     league: "L",
     epoch: 0,
+    volume: 0,
+    stock: 0,
     prices: new Map(
       Object.entries(prices).map(([path, price]) => [path, { price, volume: 1, stock: 1 }]),
     ),

@@ -23,7 +23,8 @@
     "engine": "node scripts/engine.js",
     "weights": "node scripts/weights.js",
     "windows": "bash scripts/windows.sh",
-    "economy": "node scripts/economy.js"
+    "economy": "node scripts/economy.js",
+    "lineage": "node scripts/lineage.js"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.13.0",

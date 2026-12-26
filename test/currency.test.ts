@@ -24,6 +24,8 @@ function market(): MarketData {
   return {
     league: "Standard",
     epoch: 1_700_000_000,
+    volume: 10_000,
+    stock: 0,
     prices: new Map([
       [BASE, { price: 1, stock: 0, volume: 10_000 }],
       ["divine", { price: 465, stock: 0, volume: 900 }],
@@ -35,9 +37,11 @@ function market(): MarketData {
         name: "Divine Orb",
         group: "Currency",
         price: 465,
+        volume: 0,
+        stock: 0,
         trend: [
-          { epoch: 1, price: 400 },
-          { epoch: 2, price: 465 },
+          { epoch: 1, price: 400, volume: 0 },
+          { epoch: 2, price: 465, volume: 0 },
         ],
       },
     ],

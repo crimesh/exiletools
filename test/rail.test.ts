@@ -6,8 +6,8 @@ describe("railOrder", () => {
     expect(railOrder([])).toEqual([...RAIL_IDS]);
   });
 
-  it("defaults craft third, before the planner", () => {
-    expect(railOrder([]).slice(0, 4)).toEqual(["price", "waystone", "craft", "planner"]);
+  it("defaults craft fourth, before the planner", () => {
+    expect(railOrder([]).slice(0, 5)).toEqual(["price", "economy", "flips", "craft", "waystone"]);
   });
 
   it("keeps a saved order", () => {
@@ -29,8 +29,8 @@ describe("railOrder", () => {
       "flips",
       "economy",
       "price",
-      "waystone",
       "craft",
+      "waystone",
       "planner",
       "session",
       "history",
@@ -41,10 +41,10 @@ describe("railOrder", () => {
     expect(railOrder(["ghost", "price", "economy"])).toEqual([
       "price",
       "economy",
-      "waystone",
-      "craft",
-      "planner",
       "flips",
+      "craft",
+      "waystone",
+      "planner",
       "session",
       "history",
     ]);
@@ -55,16 +55,16 @@ describe("railOrder", () => {
   });
 
   it("narrows a browser's rail to what a browser can run", () => {
-    expect(railOrder([], true)).toEqual(["waystone", "craft", "planner", "economy", "flips"]);
+    expect(railOrder([], true)).toEqual(["economy", "flips", "craft", "waystone", "planner"]);
   });
 
   it("drops a desktop-only screen from a browser's saved order", () => {
     expect(railOrder(["session", "price", "flips"], true)).toEqual([
       "flips",
-      "waystone",
-      "craft",
-      "planner",
       "economy",
+      "craft",
+      "waystone",
+      "planner",
     ]);
   });
 });
@@ -72,7 +72,7 @@ describe("railOrder", () => {
 describe("moveItem", () => {
   it("moves economy onto flips, which puts economy where flips was", () => {
     const swapped = moveItem(railOrder([]), "economy", "flips");
-    expect(swapped.slice(3, 6)).toEqual(["planner", "flips", "economy"]);
+    expect(swapped.slice(0, 3)).toEqual(["price", "flips", "economy"]);
   });
 
   it("moves backwards as well", () => {

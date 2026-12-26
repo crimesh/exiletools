@@ -38,6 +38,8 @@ export function rowOf(data: MarketData, name: string): Row | undefined {
     ...(data.base.image === undefined ? {} : { image: data.base.image }),
     group: "Currency",
     price: 1,
+    volume: 0,
+    stock: 0,
     trend: [],
   };
 }

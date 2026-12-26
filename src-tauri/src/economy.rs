@@ -18,7 +18,7 @@ use tauri_plugin_http::reqwest;
 const FIREHOSE: &str = "https://web.poecdn.com/api/currency-exchange/poe2";
 const USER_AGENT: &str = "OAuth exiletools/1.0.0 (contact: github.com/crimesh/exiletools)";
 /// Kept so a restart mid-day still has a recent series.
-const KEEP_HOURLY: u64 = 30;
+const KEEP_HOURLY: u64 = 24 * 8;
 /// One snapshot per day for the week the UI reports on.
 const KEEP_DAYS: u64 = 8;
 
@@ -238,24 +238,15 @@ async fn refresh(app: &AppHandle, client: &reqwest::Client) -> Result<usize, Str
         written += 1;
     }
 
-    // 7-day change needs one point per day: ask the same hour of earlier days, cold start only.
-    let mut have_daily = 0;
-    for back in 1..=KEEP_DAYS {
-        let epoch = latest.epoch - back * 86_400;
+    // A cold start fills the hourly series once; later runs only add the newest hour.
+    for back in 1..KEEP_HOURLY {
+        let epoch = latest.epoch - back * 3600;
         if read(&dir, epoch)?.is_some() {
-            have_daily += 1;
+            continue;
         }
-    }
-    if have_daily < KEEP_DAYS - 1 {
-        for back in 1..=KEEP_DAYS {
-            let epoch = latest.epoch - back * 86_400;
-            if read(&dir, epoch)?.is_some() {
-                continue;
-            }
-            if let Some(snapshot) = fetch(client, epoch).await? {
-                write(&dir, &snapshot)?;
-                written += 1;
-            }
+        if let Some(snapshot) = fetch(client, epoch).await? {
+            write(&dir, &snapshot)?;
+            written += 1;
         }
     }
 

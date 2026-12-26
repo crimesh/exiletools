@@ -1,11 +1,28 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import type { Row } from "../../lib/market";
+import { TRADED } from "../../core/data/market";
 
 /** Formatting, currency icons, sparklines and the price chart, shared by the market screens. */
 
+/** The last few points a row's sparkline draws. */
+function sparkPoints<T>(points: T[]): T[] {
+  return points.slice(-7);
+}
+
+/** The change across the sparkline's own points, so its color and the number agree. Thin ends
+ *  are hidden, the same rule as the 7d change: a single trade must not quote a huge move. */
+export function sparkChange(points: Row["trend"]): number | undefined {
+  const shown = sparkPoints<Row["trend"][number]>(points);
+  const first = shown[0];
+  const last = shown[shown.length - 1];
+  if (first === undefined || last === undefined || first.price === 0) return undefined;
+  if (first.volume < TRADED || last.volume < TRADED) return undefined;
+  return ((last.price - first.price) / first.price) * 100;
+}
+
 /** Enough to see a direction, too few to read a number off. */
 export function Spark({ points }: { points: Array<{ price: number }> }) {
-  const shown = points.slice(-7).map((point) => point.price);
+  const shown = sparkPoints(points).map((point) => point.price);
   const min = Math.min(...shown);
   const max = Math.max(...shown);
   const span = max - min || 1;
@@ -17,6 +34,7 @@ export function Spark({ points }: { points: Array<{ price: number }> }) {
   const rising = shown[shown.length - 1]! >= shown[0]!;
   return (
     <svg className={rising ? "spark up" : "spark down"} viewBox="0 0 84 28" aria-hidden>
+      <polygon points={`0,28 ${path} 84,28`} fill="currentColor" opacity="0.18" />
       <polyline points={path} fill="none" stroke="currentColor" strokeWidth="1.5" />
     </svg>
   );
@@ -61,7 +79,7 @@ export function fmt(value: number): string {
 
 /** Green up, red down, dim when there is nothing to compare. */
 export function Delta({ value }: { value: number | undefined }) {
-  if (value === undefined) return <span className="dim">new</span>;
+  if (value === undefined) return null;
   const direction = value > 0.5 ? "up" : value < -0.5 ? "down" : "dim";
   return (
     <span className={direction}>
@@ -98,16 +116,24 @@ export function Chart({
   dense?: boolean;
 }) {
   const [hover, setHover] = useState<number>();
-  // A fixed pixel viewBox: `preserveAspectRatio="none"` would stretch the axis labels.
-  const width = dense === true ? 480 : 240;
-  const height = dense === true ? 150 : 140;
+  const gradient = useId();
+  // A real pixel viewBox: the chart is now full-width, so a 240 viewBox scales labels to 30px.
+  const width = dense === true ? 480 : 760;
+  const height = dense === true ? 150 : 260;
   const left = 30;
   const min = Math.min(...points.map((point) => point.price));
   const max = Math.max(...points.map((point) => point.price));
   const span = max - min || max || 1;
+  // Room for a volume strip under the price line, except in the small overlay.
+  const volume = dense === true ? 0 : 44;
+  const baseline = height - 20 - volume;
   const x = (index: number) => left + (index / Math.max(1, points.length - 1)) * (width - left - 2);
-  const y = (price: number) => height - 20 - ((price - min) / span) * (height - 34);
+  const y = (price: number) => baseline - ((price - min) / span) * (baseline - 14);
+  const maxVolume = Math.max(1, ...points.map((point) => point.volume));
+  const barWidth = Math.max(1, (width - left - 2) / points.length - 1);
   const line = points.map((point, index) => `${x(index)},${y(point.price)}`).join(" ");
+  const last = points.length - 1;
+  const cursor = points[hover ?? last]!;
   const rising = points[points.length - 1]!.price >= points[0]!.price;
   const color = rising ? "var(--up)" : "var(--down)";
   const shown = points[hover ?? points.length - 1]!;
@@ -137,7 +163,11 @@ export function Chart({
           {money(shown.price, base.toLowerCase(), divine, unit === "div" ? "div" : "base").text}
         </b>{" "}
         <span className="hint">{unitLabel(unit)}</span>
-        <span className="hint"> · {when(shown.epoch)}</span>
+        <span className="hint">
+          {" · "}
+          {when(shown.epoch)}
+          {volume > 0 && ` · vol ${fmt(shown.volume)}`}
+        </span>
       </div>
       <svg
         className="chart"
@@ -146,6 +176,12 @@ export function Chart({
         aria-label={`${points.length} snapshots, ${rising ? "up" : "down"} from ${money(points[0]!.price, base.toLowerCase(), divine).text} to ${money(shown.price, base.toLowerCase(), divine).text} ${unitLabel(unit)}`}
         onMouseLeave={() => setHover(undefined)}
       >
+        <defs>
+          <linearGradient id={gradient} x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stopColor={color} stopOpacity="0.28" />
+            <stop offset="1" stopColor={color} stopOpacity="0" />
+          </linearGradient>
+        </defs>
         {ticks.map((tick) => (
           <g key={tick}>
             <line className="gridline" x1={left} x2={width} y1={y(tick)} y2={y(tick)} />
@@ -156,13 +192,39 @@ export function Chart({
         ))}
         <polygon
           className="area"
-          points={`${x(0)},${height - 20} ${line} ${x(points.length - 1)},${height - 20}`}
-          style={{ fill: color }}
+          points={`${x(0)},${baseline} ${line} ${x(points.length - 1)},${baseline}`}
+          style={{ fill: `url(#${gradient})` }}
         />
         <polyline className="line" points={line} style={{ stroke: color }} />
+        {volume > 0 &&
+          points.map((point, index) => (
+            <rect
+              key={point.epoch}
+              className="bar"
+              x={x(index) - barWidth / 2}
+              y={height - 20 - (point.volume / maxVolume) * volume}
+              width={barWidth}
+              height={Math.max(0, (point.volume / maxVolume) * volume)}
+              style={{ fill: color }}
+            />
+          ))}
+        <line
+          className="ref"
+          x1={left}
+          x2={width}
+          y1={y(points[last]!.price)}
+          y2={y(points[last]!.price)}
+        />
         {hover !== undefined && (
           <line className="crosshair" x1={x(hover)} x2={x(hover)} y1={y(max)} y2={height - 20} />
         )}
+        <circle
+          className="dot"
+          cx={x(hover ?? last)}
+          cy={y(cursor.price)}
+          r={hover === undefined ? 2.5 : 3.5}
+          style={{ fill: color }}
+        />
         {points.map((point, index) => (
           // Full-height hit areas, so every pixel column is hoverable.
           <rect
@@ -179,7 +241,7 @@ export function Chart({
           {when(points[0]!.epoch)}
         </text>
         <text className="axis" x={width} y={height - 4} textAnchor="end">
-          {when(points[points.length - 1]!.epoch)}
+          {when(points[last]!.epoch)}
         </text>
       </svg>
     </div>

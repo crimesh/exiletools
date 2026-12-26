@@ -2,10 +2,12 @@ import { useMemo, useState } from "react";
 import { convert, type MarketData, type Row } from "../../lib/market";
 import { useMarket } from "../../hooks/useMarket";
 import { Picker, nameOf } from "../../components/Picker";
-import { Chart, Delta, fmt, Icon, money, Spark } from "./display";
+import { Chart, Delta, fmt, Icon, money, Spark, sparkChange } from "./display";
 import { useSettings } from "../../store/settings";
 
 type Sort = "price" | "name" | "change";
+type Range = "24h" | "7d" | "all";
+const RANGES: Record<Range, number> = { "24h": 24, "7d": 168, all: Infinity };
 
 /** Every currency the exchange traded this hour, in exalted, with the week's change. */
 export function EconomyScreen() {
@@ -92,11 +94,9 @@ function List({
     .toSorted((a, b) => Math.abs(b.change ?? 0) - Math.abs(a.change ?? 0))
     .slice(0, 3);
 
-  const detail =
-    selected === undefined ? undefined : data.rows.find((row) => row.path === selected);
-
   return (
     <div className="stack">
+      <Summary data={data} />
       <Converter data={data} />
 
       {movers.length > 0 && (
@@ -141,11 +141,10 @@ function List({
         />
       </div>
 
-      <div className={detail === undefined ? "detail" : "detail open"}>
-        <ul className="pricelist">
-          {rows.map((row) => (
+      <ul className="pricelist">
+        {rows.map((row) => (
+          <li key={row.path}>
             <RowLine
-              key={row.path}
               row={row}
               base={data.base}
               divine={data.divine}
@@ -154,10 +153,10 @@ function List({
               active={row.path === selected}
               onSelect={() => setSelected(row.path === selected ? undefined : row.path)}
             />
-          ))}
-        </ul>
-        {detail !== undefined && <Detail row={detail} base={data.base} divine={data.divine} />}
-      </div>
+            {row.path === selected && <Detail row={row} base={data.base} divine={data.divine} />}
+          </li>
+        ))}
+      </ul>
       {rows.length === 0 && <p className="muted">nothing traded in this category this hour</p>}
 
       <p className="footnote">
@@ -187,34 +186,66 @@ function RowLine({
   onSelect: () => void;
 }) {
   return (
-    <li>
-      <div className={active ? "pricerow on" : "pricerow"}>
-        <button className="pricerow-main" onClick={onSelect} title={`${row.group}, open the chart`}>
-          <Icon path={row.image} alt={row.name} />
-          <span className="named">
-            <strong>{row.name}</strong>
-            <span className="meta">
-              <span>{row.group}</span>
-              <Delta value={row.change} />
+    <div className={active ? "pricerow on" : "pricerow"}>
+      <button className="pricerow-main" onClick={onSelect} title={`${row.group}, open the chart`}>
+        <Icon path={row.image} alt={row.name} />
+        <span className="named">
+          <strong>{row.name}</strong>
+          <span className="meta">{row.group}</span>
+        </span>
+        {row.trend.length > 1 && (
+          <span className="trend">
+            <Spark points={row.trend} />
+            <span className="change">
+              <Delta value={sparkChange(row.trend)} />
             </span>
           </span>
-          {row.trend.length > 1 && <Spark points={row.trend} />}
-          <span className="value">
-            <span className="big">{money(row.price, base.name.toLowerCase(), divine).text}</span>
-            <span className="tick">
-              per {money(row.price, base.name.toLowerCase(), divine).unit}
-            </span>
-          </span>
-        </button>
-        <button
-          className={pinned ? "star on" : "star"}
-          onClick={onToggle}
-          title={pinned ? "unpin" : "pin to the top"}
-        >
-          ★
-        </button>
+        )}
+        <span className="value">
+          <span className="big">{money(row.price, base.name.toLowerCase(), divine).text}</span>
+          <span className="tick">per {money(row.price, base.name.toLowerCase(), divine).unit}</span>
+        </span>
+      </button>
+      <button
+        className={pinned ? "star on" : "star"}
+        onClick={onToggle}
+        title={pinned ? "unpin" : "pin to the top"}
+      >
+        ★
+      </button>
+    </div>
+  );
+}
+
+/** The snapshot's headline numbers, like the exchange summary in poe2scout. */
+function Summary({ data }: { data: MarketData }) {
+  const inDivine = (value: number) =>
+    data.divine === undefined
+      ? `${fmt(value)} ${data.base.name.toLowerCase()}`
+      : `${fmt(value / data.divine)} div`;
+  return (
+    <section className="card economy-summary">
+      <div className="card-head">
+        <h2>{data.league} exchange</h2>
+        <span className="hint">
+          snapshot at{" "}
+          {new Date(data.epoch * 1000).toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit",
+          })}
+        </span>
       </div>
-    </li>
+      <div className="stats">
+        <div className="stat-box">
+          <span className="label">hourly volume</span>
+          <b>{inDivine(data.volume)}</b>
+        </div>
+        <div className="stat-box">
+          <span className="label">stock on market</span>
+          <b>{inDivine(data.stock)}</b>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -228,40 +259,38 @@ function Detail({
   base: MarketData["base"];
   divine: number | undefined;
 }) {
-  const points = row.trend;
-  const first = points[0]?.price;
-  const last = points[points.length - 1]?.price;
+  const [range, setRange] = useState<Range>("7d");
+  const all = row.trend;
+  const latest = all[all.length - 1]?.epoch;
+  const points =
+    latest === undefined || range === "all"
+      ? all
+      : all.filter((point) => point.epoch >= latest - RANGES[range] * 3600);
   return (
-    <aside className="card">
+    <div className="inline-detail">
       <div className="card-head">
         <h2>{row.name}</h2>
         <span className="hint">{row.group}</span>
       </div>
-      {last === undefined ? (
+      {points.length < 2 ? (
         <p className="hint">no history yet, the next snapshot adds a point</p>
       ) : (
-        <div className="stats">
-          <div className="stat-box">
-            <span className="label">now</span>
-            <b>{money(last, base.name.toLowerCase(), divine).text}</b>
-            <span className="hint">{money(last, base.name.toLowerCase(), divine).unit}</span>
+        <>
+          <div className="pills range-pills">
+            {(Object.keys(RANGES) as Range[]).map((id) => (
+              <button
+                key={id}
+                className={range === id ? "pill on" : "pill"}
+                onClick={() => setRange(id)}
+              >
+                {id}
+              </button>
+            ))}
           </div>
-          <div className="stat-box">
-            <span className="label">7d</span>
-            <b>
-              <Delta value={row.change} />
-            </b>
-            <span className="hint">
-              {first === undefined
-                ? ""
-                : `from ${money(first, base.name.toLowerCase(), divine).text}`}
-            </span>
-          </div>
-        </div>
+          <Chart points={points} base={base.name} divine={divine} />
+        </>
       )}
-      {row.trend.length > 1 && <Chart points={points} base={base.name} divine={divine} />}
-      <p className="footnote">one point per hourly snapshot, the feed only publishes what traded</p>
-    </aside>
+    </div>
   );
 }
 

@@ -33,3 +33,9 @@ createRoot(container).render(
     <Lazy />
   </StrictMode>,
 );
+
+// A browser tab can install as an app; the desktop bundle never asks. Dev skips the worker, so a
+// dev server cannot serve yesterday's bundle.
+if (!isTauri && import.meta.env.PROD && "serviceWorker" in navigator) {
+  void navigator.serviceWorker.register("./sw.js");
+}
