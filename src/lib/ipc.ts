@@ -16,8 +16,12 @@ import { isTauri } from "./env";
 
 /** Reply shapes are the contract in `core/pob/types`, whichever host answers. */
 
-/** Imported lazily, so a desktop bundle never carries the wasm loader. */
-const web = () => import("../web/engine").then((module) => module.engine);
+/** Imported lazily, so a desktop bundle never carries the wasm loader. A desktop checkout has no
+ *  wasm, so the desktop build leaves the import out entirely. */
+const web = () =>
+  __WEB_ENGINE__
+    ? import("../web/engine").then((module) => module.engine)
+    : Promise.reject(new Error("the browser engine is not built in this bundle"));
 
 async function call<T>(command: string, args?: Record<string, unknown>): Promise<T> {
   try {
