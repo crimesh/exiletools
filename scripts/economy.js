@@ -10,7 +10,7 @@ const OUT = join(root, "src/web/data/economy.json");
 
 const ITEMS = "https://repoe-fork.github.io/poe2/base_items.json";
 const STATIC = "https://www.pathofexile.com/api/trade2/data/static";
-const AGENT = "exiletools/1.0 (github.com/crimesh/exiletools)";
+const AGENT = "OAuth exiletools/1.0.1 (contact: github.com/crimesh/exiletools)";
 
 const get = async (url) => {
   const res = await fetch(url, { headers: { "user-agent": AGENT } });

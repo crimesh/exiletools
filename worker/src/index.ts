@@ -47,7 +47,7 @@ async function refresh(env: Env, now = Date.now()): Promise<void> {
   for (const back of [1, 2, 3]) {
     const epoch = hourOf(now) - back * 3600;
     const res = await fetch(`${url}/${epoch}`, {
-      headers: { "user-agent": "exiletools/1.0 (github.com/crimesh/exiletools)" },
+      headers: { "user-agent": "OAuth exiletools/1.0.1 (contact: github.com/crimesh/exiletools)" },
     });
     if (res.status === 404) continue;
     if (!res.ok) throw new Error(`feed ${epoch}: HTTP ${res.status}`);

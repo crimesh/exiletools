@@ -11,7 +11,7 @@ const ITEMS = "https://repoe-fork.github.io/poe2/base_items.json";
 const HOURS = "https://exiletools.crimesh.xyz/economy/hours";
 const SEARCH = "https://www.pathofexile.com/api/trade2/search/poe2/Conquerors%20of%20Wraeclast";
 const FETCH = "https://www.pathofexile.com/api/trade2/fetch";
-const AGENT = "exiletools/1.0 (github.com/crimesh/exiletools)";
+const AGENT = "OAuth exiletools/1.0.1 (contact: github.com/crimesh/exiletools)";
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const icons = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : {};

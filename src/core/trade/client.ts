@@ -31,7 +31,7 @@ function headersOf(init: HeadersInit | undefined): Record<string, string> {
 }
 
 /** GGG's developer docs ask for `OAuth {clientId}/{version} (contact: {contact})`. */
-const DEFAULT_USER_AGENT = "OAuth exiletools/1.0.0 (contact: github.com/crimesh/exiletools)";
+const DEFAULT_USER_AGENT = "OAuth exiletools/1.0.1 (contact: github.com/crimesh/exiletools)";
 
 /** No-op default: the real app always passes a RateLimiter, tests pass a fake. */
 const NULL_LIMITER: Limiter = {

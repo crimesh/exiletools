@@ -143,7 +143,7 @@ const skipped = [];
 
 for (const slot of SLOTS) {
   const response = await fetch(`https://poe2db.tw/us/${slot}`, {
-    headers: { "user-agent": "exiletool/1.0 (weights refresh)" },
+    headers: { "user-agent": "OAuth exiletools/1.0.1 (contact: github.com/crimesh/exiletools)" },
   });
   if (response.status === 404) {
     let kept = 0;
